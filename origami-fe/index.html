@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTARCH Sovereign IDE</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0c12; }
+    canvas#autarch-canvas {
+      width: 100vw; height: 100vh;
+      display: block;
+      cursor: default;
+      /* Prevent browser default touch/scroll behaviours */
+      touch-action: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="autarch-canvas"></canvas>
+  <!--
+    AUTARCH Origami-FE — WASM Bootstrap
+    BSM-C v7.0.0 | Zero JS Runtime | Pure egui/eframe → wasm32-unknown-unknown
+
+    Build:
+      rustup target add wasm32-unknown-unknown
+      cargo build -p origami-fe --target wasm32-unknown-unknown --release
+      # wasm-bindgen output placed in wasm-out/ by build script
+      wasm-bindgen target/wasm32-unknown-unknown/release/origami_fe_lib.wasm \
+        --target web --out-dir wasm-out --no-typescript
+
+    Serve:
+      python -m http.server 8000   # or any static server
+
+    Note: No JS frameworks, no Node.js, no npm. The only JS here is the
+    wasm-bindgen glue generated at compile time — sovereign by design.
+  -->
+  <script type="module">
+    import init from './wasm-out/origami_fe_lib.js';
+    await init();
+    // wasm_main() is called automatically via #[wasm_bindgen(start)]
+  </script>
+</body>
+</html>

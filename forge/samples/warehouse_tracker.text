@@ -1,0 +1,52 @@
+// WarehouseTracker — BSM-C Intent File
+// Feed this to: cargo run -p forge -- compile ./forge/samples/warehouse_tracker.text --name warehouse-tracker --write
+// Or dry-run:   cargo run -p forge -- compile ./forge/samples/warehouse_tracker.text --name warehouse-tracker
+
+PROJECT_NAME: WarehouseTracker
+DESCRIPTION: An inventory system for tracking boxes in a warehouse.
+VERSION: 1.0.0
+DEPLOY_PLATFORM: LINUX_DESKTOP
+SECURITY_LEVEL: HIGH
+
+// ── Stack Declaration ─────────────────────────────────────────────────────────
+// Tell BSM-C which sovereign layers to bind.
+
+database: krypt.db          // AES-256-GCM encrypted SQLite, Zero-Trace
+backend: axum               // accordion-be REST layer
+frontend: tauri             // origami-fe desktop shell
+signing: genesis            // PGP + Merkle audit on release
+monitor: zero-trace         // Article II enforcement at runtime
+
+// ── Entities ─────────────────────────────────────────────────────────────────
+
+ENTITY: Box
+  SKU:       String   UNIQUE
+  Quantity:  Integer
+  LastScan:  Timestamp
+  ZoneId:    Integer
+
+ENTITY: Zone
+  Name:      String   UNIQUE
+  Capacity:  Integer
+
+ENTITY: ScanEvent
+  BoxId:     Integer
+  ZoneId:    Integer
+  ScannedAt: Timestamp
+  OperatorId: Integer
+
+// ── Features ─────────────────────────────────────────────────────────────────
+
+REQUEST_FEATURES:
+  - Barcode Scanning
+  - Offline Sync
+  - Dashboard
+  - Low-Stock Alerts
+
+// ── Sovereignty Constraints ────────────────────────────────────────────────
+
+SOVEREIGNTY:
+  zero_trace: true            // no data persists beyond session without consent
+  no_telemetry: true          // no phone-home, no analytics
+  hardware_keys: optional     // TPM2 key sealing if available
+  nine_gates: enforce         // crucible validation before every release

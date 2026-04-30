@@ -1,0 +1,227 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "cargo build",
+      "type": "shell",
+      "command": "cargo build --all",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": ["$rustc"],
+      "detail": "Build all workspace crates"
+    },
+    {
+      "label": "cargo test",
+      "type": "shell",
+      "command": "cargo test --all",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": ["$rustc"],
+      "detail": "Run all workspace tests"
+    },
+    {
+      "label": "cargo clippy",
+      "type": "shell",
+      "command": "cargo clippy --all-targets -- -D warnings",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": ["$rustc"],
+      "detail": "Lint all workspace crates"
+    },
+    {
+      "label": "cargo fmt",
+      "type": "shell",
+      "command": "cargo fmt --all",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": [],
+      "detail": "Format all workspace crates"
+    },
+    {
+      "label": "crucible validate",
+      "type": "shell",
+      "command": "cargo run --bin crucible -- validate ./",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": [],
+      "detail": "Nine Gates validation — sovereignty check"
+    },
+    {
+      "label": "s-shell",
+      "type": "shell",
+      "command": "cargo run --bin s-shell -- --dev true",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": [],
+      "detail": "Launch HammurabiSCOS sovereign terminal (dev mode, FM-1+FM-2)"
+    },
+    {
+      "label": "validate all",
+      "type": "shell",
+      "command": "bash validate.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": [],
+      "detail": "Full validation pipeline: build + test + clippy + Nine Gates"
+    },
+    {
+      "label": "cargo deny check",
+      "type": "shell",
+      "command": "cargo deny check",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": [],
+      "detail": "Dependency audit (Article III — cargo-deny)"
+    },
+    {
+      "label": "genesis sign",
+      "type": "shell",
+      "command": "bash scripts/sign-artifacts.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": [],
+      "detail": "Sign release artifacts with ML-DSA-65 + update Merkle log (Article IX)"
+    },
+    {
+      "label": "monitor check",
+      "type": "shell",
+      "command": "cargo run --bin monitor -- check",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": [],
+      "detail": "Check eBPF/userspace monitor status (Article VII)"
+    },
+    {
+      "label": "constitution test",
+      "type": "shell",
+      "command": "cargo test --package constitution",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": ["$rustc"],
+      "detail": "Test Articles I-X enforcement"
+    },
+    {
+      "label": "scos-kernel test",
+      "type": "shell",
+      "command": "cargo test --package scos-kernel",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": ["$rustc"],
+      "detail": "Test HammurabiSCOS kernel (FM-2, Article X axioms)"
+    },
+    {
+      "label": "release",
+      "type": "shell",
+      "command": "bash scripts/release.sh --version=${input:version}",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": [],
+      "detail": "Full release: validate → build → ML-DSA-65 sign → tag (Article IX)"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "version",
+      "type": "promptString",
+      "description": "Release version (e.g. 7.0.1)",
+      "default": "7.0.0"
+    }
+  ]
+}

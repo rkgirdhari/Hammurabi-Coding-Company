@@ -1,0 +1,59 @@
+[package]
+name = "origami-fe"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS — Origami-FE: WASM/GUI Folding Frontend (egui/eframe — Zero Tauri)"
+authors = ["R.K. Girdhari <hcc@hammurabicodingcompany.com>"]
+keywords = ["ide", "sovereign", "rust", "wasm", "zero-trace"]
+# BSM-C v7.0.0: Tauri PURGED. GUI = egui/eframe (native + WASM). No JS, no Node, no webview.
+
+[[bin]]
+name = "autarch-ide-gui"
+path = "src/main.rs"
+
+[lib]
+name = "origami_fe_lib"
+crate-type = ["cdylib", "rlib"]
+
+# ── No build.rs / tauri-build ────────────────────────────────────────────────
+
+[dependencies]
+serde          = { workspace = true }
+serde_json     = { workspace = true }
+egui           = "0.27"
+wasm-bindgen          = "0.2"
+serde-wasm-bindgen    = "0.6"
+wasm-bindgen-futures  = "0.4"
+tracing        = { workspace = true }
+thiserror      = { workspace = true }
+# eduba-library: SemanticVault + AttributionChain (RAM-resident code memory).
+# default-features = false: excludes the `auditor` feature (tree-sitter requires a C
+# toolchain and does not compile for WASM targets).
+eduba-library  = { path = "../../eduba-library", default-features = false }
+
+# ── Native-only ───────────────────────────────────────────────────────────────
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+eframe            = { version = "0.27", default-features = false, features = ["default_fonts", "glow"] }
+tokio             = { workspace = true }
+anyhow            = { workspace = true }
+tracing-subscriber = { workspace = true }
+parking_lot       = "0.12"
+reqwest           = { workspace = true }
+autarch-core      = { path = "../../autarch-core" }
+krypt-db          = { path = "../../krypt-db" }
+highway           = { path = "../../highway" }
+ramgenie          = { path = "../../ramgenie" }
+autarch-ide       = { path = "../../autarch-ide" }
+genesis_lib       = { path = "../../genesis", package = "genesis" }
+
+# ── WASM-only (HTTP calls to accordion-be) ───────────────────────────────────
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+eframe = { version = "0.27", default-features = false, features = ["default_fonts", "glow"] }
+reqwest = { version = "0.12", features = ["json"], default-features = false }
+console_error_panic_hook = "0.1"
+
+[features]
+default = ["zero-trace", "no-telemetry"]
+zero-trace    = []
+no-telemetry  = []
+hardware-keys = []

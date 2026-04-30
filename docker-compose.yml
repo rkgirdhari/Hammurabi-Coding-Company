@@ -1,0 +1,160 @@
+version: '3.9'
+
+services:
+  # ── Accordion.BE: Sovereign Backend (Direct Memory Protocol, HTTP/2.0 ready)
+  accordion-be:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+      args:
+        BUILD_TARGET: production
+    container_name: autarch_accordion_be
+    restart: unless-stopped
+    ports:
+      - "8080:8080"  # HTTP (development)
+      - "8081:8081"  # Metrics/Health
+    environment:
+      AUTARCH_BUILD_TARGET: production
+      ZERO_TRACE_MODE: "true"
+      RUST_LOG: accordion_be=info,autarch_core=info
+    volumes:
+      - autarch_db:/app/db
+      - autarch_config:/app/config
+    healthcheck:
+      test: ["CMD", "/app/accordion-be", "--ping"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    networks:
+      - autarch_net
+    depends_on:
+      scos-kernel:
+        condition: service_healthy
+
+  # ── SCOS Kernel: Sovereign Kernel (FM-2 primary axiom, Article X)
+  scos-kernel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+      args:
+        BUILD_TARGET: production
+    container_name: autarch_scos_kernel
+    restart: unless-stopped
+    ports:
+      - "9000:9000"  # Kernel IPC
+    environment:
+      AUTARCH_BUILD_TARGET: production
+      ZERO_TRACE_MODE: "true"
+      RUST_LOG: scos_kernel=debug
+    volumes:
+      - autarch_kernel:/app/kernel
+      - autarch_db:/app/db
+    healthcheck:
+      test: ["CMD", "/app/scos-kernel", "--health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    networks:
+      - autarch_net
+
+  # ── Crucible: Nine Gates Validator (gate.1–gate.9 enforcement)
+  crucible:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: ci
+      args:
+        BUILD_TARGET: validation
+    container_name: autarch_crucible
+    restart: on-failure
+    environment:
+      RUST_LOG: crucible=info
+    volumes:
+      - .:/build
+      - crucible_cache:/build/target
+    networks:
+      - autarch_net
+    command: >
+      sh -c "
+        echo '[Crucible] Starting Nine Gates validation...' &&
+        cargo run --bin crucible -- validate ./ &&
+        echo '[Crucible] ✓ All gates passed.'
+      "
+
+  # ── Development Hot-Reload (optional: Cargo watch for local iteration)
+  dev-watch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    container_name: autarch_dev_watch
+    working_dir: /build
+    environment:
+      RUST_LOG: debug
+      ZERO_TRACE_MODE: "false"  # Relaxed for development
+    volumes:
+      - .:/build
+      - cargo_cache:/usr/local/cargo/registry
+      - build_cache:/build/target
+    networks:
+      - autarch_net
+    profiles:
+      - dev
+    command: >
+      sh -c "
+        cargo install cargo-watch &&
+        cargo watch -x 'build --all' -x 'test --all'
+      "
+
+  # ── Test Runner (CI/CD integration)
+  test-suite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: ci
+    container_name: autarch_test_suite
+    working_dir: /build
+    environment:
+      RUST_LOG: info
+    volumes:
+      - .:/build
+      - test_cache:/build/target
+    networks:
+      - autarch_net
+    profiles:
+      - test
+    command: cargo test --all --release
+
+# ── Volumes (BSM-C 7.0.0 data persistence, non-cloud bound per Article II)
+volumes:
+  autarch_db:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+  autarch_config:
+    driver: local
+  autarch_kernel:
+    driver: local
+  cargo_cache:
+    driver: local
+  build_cache:
+    driver: local
+  crucible_cache:
+    driver: local
+  test_cache:
+    driver: local
+
+# ── Networks (Zero-Cloud internal only — Article II enforcement)
+networks:
+  autarch_net:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: autarch_br0
+    ipam:
+      config:
+        - subnet: 172.24.0.0/16

@@ -1,0 +1,47 @@
+[package]
+name = "hammurabi-boot"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS — Hammurabi Bootloader (no_std, PE64, minimal WASM runtime)"
+authors = ["R.K. Girdhari, Hammurabi Coding Company <hcc@hammurabicodingcompany.com>"]
+# Phase γ — Sovereign EXE bootloader + WASM kernel runtime
+
+# The final binary — produced as HCC_NLP_IDE.exe
+[[bin]]
+name = "HCC_NLP_IDE"
+path = "src/main.rs"
+
+# Library target enables integration tests without the no_std allocator
+[lib]
+name = "hammurabi_boot"
+path = "src/lib.rs"
+
+[dependencies]
+# Zero external dependencies.
+# This crate is intentionally dependency-free.
+# All OS interaction is through raw kernel32.dll FFI (see src/ffi.rs).
+
+[target.'cfg(windows)'.dependencies]
+# No explicit deps — kernel32 is linked via #[link] in src/ffi.rs
+
+[dev-dependencies]
+# std test harness provides the allocator; our WinAlloc is cfg(not(test))
+
+[features]
+default = []
+# Enable verbose boot logging to OutputDebugStringA
+boot-trace = []
+# Phase δ: enable real capability store (requires vanguard crate)
+# capability-store = []
+
+[profile.release]
+opt-level    = "s"    # minimise binary size
+lto          = true
+codegen-units = 1
+panic        = "abort"
+strip        = "symbols"
+
+[profile.dev]
+opt-level = 0
+debug     = true
+panic     = "abort"  # no unwinding in a no_std binary

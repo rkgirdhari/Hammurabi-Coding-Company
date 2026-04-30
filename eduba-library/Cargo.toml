@@ -1,0 +1,29 @@
+[package]
+name = "eduba-library"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH Eduba Library — Librarian Code Auditor and Semantic Memory Layer (BSM-C v7.0.0)"
+authors = ["R.K. Girdhari, Hammurabi Coding Company <hcc@hammurabicodingcompany.com>"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+# tree-sitter: AST-based code audit (BSM-C Gate 1 — type safety scan)
+# Optional — disabled for WASM targets (no C toolchain available).
+tree-sitter = { version = "0.24", optional = true }
+tree-sitter-rust = { version = "0.23", optional = true }
+sha3 = { workspace = true }
+hex = "0.4"
+rs_merkle = { workspace = true }
+zeroize = "1.7"
+
+[features]
+default = ["zero-trace", "no-telemetry", "auditor"]
+zero-trace = []
+no-telemetry = []
+# auditor: enables the tree-sitter AST code auditor (requires a C toolchain).
+# Disable for WASM builds: eduba-library = { ..., default-features = false }
+auditor = ["dep:tree-sitter", "dep:tree-sitter-rust"]

@@ -1,0 +1,271 @@
+
+---
+
+# INDEX
+
+**A**
+- `accordian.health()` — A.9, 2.2.7
+- `accordian.init()` — A.9, 2.2.1, 5.1.1
+- `accordian.mtls()` — A.9, 2.2.5, 6.4.4
+- `accordian.proto()` — A.9, 2.2.3, 4.7.1
+- `accordian.route()` — A.9, 2.2.6
+- `accordian.sbp()` — A.9, 2.2.2, 3.1.3
+- `accordian.shutdown()` — A.9, 2.2.8, 7.3.3
+- `accordian.stream()` — A.9, 2.2.4
+- `admin.daily.backups()` — A.29, 8.2.2
+- `admin.daily.health()` — A.29, 8.3.1
+- `admin.weekly.security()` — A.29, 8.3.3
+- `admin.user.create()` — A.29, 8.3.3
+- `alert.config.thresholds()` — A.26, 8.1.4
+- `arch.multi.support()` — A.23, Canonicle VIII
+- Articles I-IX — 1.3, Canonicles I-IX
+- `audit.capture.access()` — A.26, 6.4
+- `audit.capture.create()` — A.26, 4.4.2
+- `audit.capture.delete()` — A.26, 4.4.2
+- `audit.capture.update()` — A.26, 4.4.2
+- `auth.hardware.verify()` — A.27, 3.4.2
+- `auth.jwt.sign()` — A.27, 6.4.1
+- `auth.jwt.verify()` — A.27, 6.4.2
+- `auth.password.hash()` — A.27, 6.2.2
+- `auth.rbac.check()` — A.27, 6.4.4
+- `autarch.arbiter()` — A.7, 2.4.3, Canonicle IV
+- `autarch.build()` — A.7, 2.4.4, 5.2
+- `autarch.init()` — A.7, 2.4.1, 5.1.1
+- `autarch.nine_gates()` — A.7, 4.0
+- `autarch.terminus()` — A.7, 2.4.2, Canonicle II
+- `autarch.validate()` — A.7, 2.4.2
+
+**B**
+- backup (encrypted) — 6.2, 7.1.2, 8.2, A.10
+- `bespoke.craft()` — A.6, 1.1.4
+- `bespoke.fit()` — A.6, 1.1.4
+- `bespoke.measure()` — A.6, 1.1.4, Canonicle V
+- blacklist (forbidden technologies) — 3.2
+- BSM-C Methodology — 1.1, Canonicle V
+- BSM-C Registry — Appendix A
+- `build.airgap.verify()` — A.19, 3.5.1
+- `build.reproducible.check()` — A.19, 3.5.3
+
+**C**
+- Canonicles I-IX — Part IX
+- cargo-audit — 4.2, Gate 2
+- cargo-deny — 4.3, Gate 3
+- compatibility matrix — A.23, 7.4.4
+- `compat.check()` — A.23, 7.4.4
+- `continuity.shamir_share()` — A.20, 8.6.1
+- cover page — FM-0
+- coverage thresholds — 5.4.4
+- `crypto.post_quantum.migrate()` — A.25, 3.4.5
+
+**D**
+- data ownership — Canonicle VI, Article VI, 1.3.6
+- `dep.frozen.lock()` — A.19, 3.3.3
+- `doc.commit.sign()` — A.22, FM-2
+- `doc.generate.bsm()` — A.22, Part IX
+- `doc.link.verify()` — A.22
+- `doc.validate.chain()` — A.22, FM-7
+
+**E**
+- Economic model — 1.5, Appendix E, Canonicle VII
+- ed25519 — 3.1.5, 6.4.1, Canonicle IX
+- `edu.sovereign.tutor()` — A.24, 2.7.6, 5.5.5
+- egui — 2.1, 3.1.2, Canonicle II
+- `entropy.hardware.seed()` — A.25, 3.4.4
+- `error.rust.resolve()` — A.24, 5.5.3
+- `escrow.location.verify()` — A.20, 8.6.2
+
+**F**
+- Five Pillars — 1.4, A.17
+- forbidden technologies — 3.2, Canonicle II, Canonicle VII
+- FM (Front Material) — FM-1 through FM-7
+
+**G**
+- `gate.1.type_safety()` through `gate.9.terminus()` — Part IV, A.14, Appendix B
+- `genesis.audit()` — A.13, 4.4
+- `genesis.chain()` — A.13, Canonicle IX
+- `genesis.init()` — A.13, 5.1.2
+- `genesis.report()` — A.13, 7.2
+- `genesis.revoke()` — A.13, Canonicle IX
+- `genesis.seal()` — A.13, FM-7, Canonicle IX
+- `genesis.sign()` — A.13, Canonicle IX
+- `genesis.verify()` — A.13, 7.2.3
+- `genie.context.inject()` — A.30
+- `genie.pipeline.generate()` — A.30
+- `genie.template.define()` — A.30
+- Glossary — Appendix D
+
+**H**
+- hardware attestation — 3.4, Canonicle VIII
+- hardware independence — Canonicle VIII, Article VIII
+
+**I**
+- `incident.respond.resolve()` — A.29, 8.5.2
+- `incident.respond.triage()` — A.29, 8.5.1
+- `ip.transfer.trigger()` — A.20, 1.6.5, 8.6.3
+
+**K**
+- `krypt.audit()` — A.10, 4.4, 6.3.4
+- `krypt.backup()` — A.10, 8.2.1
+- `krypt.hardware_key()` — A.10, A.25, 3.4.1
+- `krypt.init()` — A.10, 5.1.3
+- `krypt.migrate()` — A.10
+- `krypt.open()` — A.10, Canonicle VI
+- `krypt.purge()` — A.10, 6.3.2, Canonicle VI
+- `krypt.ring()` — A.10, 3.1.4
+- `krypt.seal()` — A.10, Canonicle VI
+
+**L**
+- L0→L4 Pipeline — 5.2, A.15
+- `legacy.js.convert()` — A.24, Appendix C
+- `legal.backdoor.forbid()` — A.18, 1.6.3
+- `legal.ip.transfer()` — A.18, 1.6.5
+- `legal.liability.limit()` — A.18, 1.6.2
+- `legal.waiver.accept()` — A.18, 1.6.1
+- lifetime licensing — 1.5, Appendix E, Canonicle VII
+- `local.offline()` — A.2, 3.0.2, 6.0
+- `local.persist()` — A.2, 2.3
+- `local.sync()` — A.2, 7.1.2
+
+**M**
+- `mechanic.calibrate()` — A.5, 1.1.3
+- `mechanic.interlock()` — A.5, 1.1.3
+- `mechanic.torque()` — A.5, 4.5.5
+- `memory.embed.text()` — A.30
+- `memory.search.cosine()` — A.30
+- `memory.store.upsert()` — A.30
+- `mesh.discover()` — A.21, 7.5.2
+- `mesh.sync()` — A.21, 7.5.1
+- migration guide — Appendix C
+- `monitor.resource.cpu()` — A.26, 8.1.2
+- `monitor.uptime.endpoint()` — A.26, 8.1.1
+
+**N**
+- Nine Articles — 1.3
+- Nine Canonicles — Part IX
+- `nine_gates.all()` — A.14, Canonicle III
+- `nine_gates.block()` — A.14, Canonicle III
+- `nine_gates.report()` — A.14, Canonicle III
+- Nine Gates Protocol — Part IV, Appendix B
+
+**O**
+- `offline.collab()` — A.21, 7.5.5
+- `origami.fonts()` — A.8, 2.1.8
+- `origami.init()` — A.8, 2.1.1
+- `origami.lsp()` — A.8, 2.1.10
+- `origami.panel()` — A.8, 2.1.6
+- `origami.render()` — A.8, 2.1.3
+- `origami.state()` — A.8, 2.1.7
+- `origami.syntax()` — A.8, 2.1.9
+- `origami.theme()` — A.8, 2.1.4
+- `origami.widget()` — A.8, 2.1.5
+- `origami.window()` — A.8, 2.1.2
+- `os.min.support()` — A.23, 3.4.5
+- `owasp.auth.lockout()` — A.27, 6.4.6
+- `owasp.injection.sql()` — A.27, 6.4.6
+
+**P**
+- `perf.target.api()` — A.14, 4.5.3
+- `perf.target.ttfb()` — A.14, 4.5.2
+- `pillar.ai.cognition()` — A.17, 1.4.1, 2.7.4
+- `pillar.ai.evolution()` — A.17, 1.4.1
+- `pillar.ai.memory()` — A.17, 1.4.1
+- `pillar.create.game()` — A.17, 1.4.5
+- `pillar.create.genie()` — A.17, 1.4.5
+- `pillar.create.make()` — A.17, 1.4.5
+- `pillar.econ.own()` — A.17, 1.4.3
+- `pillar.econ.roi()` — A.17, 1.4.3
+- `pillar.econ.zero()` — A.17, 1.4.3, Canonicle VII
+- `pillar.highway.interchanges()` — A.17, 1.4.2
+- `pillar.highway.lanes()` — A.17, 1.4.2
+- `pillar.highway.toll()` — A.17, 1.4.2
+- `pillar.time.backup()` — A.17, 1.4.4
+- `pillar.time.future()` — A.17, 1.4.4
+- `pillar.time.rollback()` — A.17, 1.4.4
+- pipeline codes — A.15, 5.2
+
+**R**
+- `ramg.asan()` — A.12, 4.6.4
+- `ramg.borrow()` — A.12, 4.6
+- `ramg.init()` — A.12, 2.4.9
+- `ramg.leak_check()` — A.12, 4.6.5
+- `ramg.lifetime()` — A.12, 4.6
+- `ramg.miri()` — A.12, 4.6.3
+- `ramg.unsafe_audit()` — A.12, 4.6.2
+- roadmap — Appendix J
+
+**S**
+- `sdbp.auction()` — A.28, 1.5.3
+- `security.input.sanitize()` — A.27, 6.4
+- `security.rate.limit()` — A.27, 6.4
+- Six-Crate Workspace — 2.0.1
+- `snowflake.crystallize()` — A.4, 1.1.2
+- `snowflake.fractal()` — A.4, 1.1.2
+- `snowflake.generate()` — A.4, 1.1.2
+- `solo.automate()` — A.3, 1.2.3
+- `solo.document()` — A.3, 1.2.4, Canonicle V
+- `solo.maintain()` — A.3, 1.2.1
+- `solo.scale()` — A.3, 1.2.2
+- Solo-Coder Covenant — 1.2, Canonicle V
+- `sovereignty.encrypt()` — A.1, 6.2.1
+- `sovereignty.init()` — A.1, FM-1, Canonicle I
+- `sovereignty.validate()` — A.1, Canonicle I
+- `state.merge.crdt()` — A.21, 7.5.3
+- `succession.document()` — A.20, 8.6.4
+- `succession.reveal()` — A.20, 8.6.2
+- `supply_chain.audit()` — A.19, 3.3.4
+- `support.local.ticket()` — A.24, 2.7.6
+
+**T**
+- TERMINUS — Gate 9, 2.4.2, Canonicle II
+- Thirty Vanguard — 2.6.4, 8.4.1
+- `toolchain.checksum.verify()` — A.19, 3.5.2
+- tonic — 2.2, 3.1.3
+
+**V**
+- `vanguard.relay()` — A.21, 7.5.4
+- `venice.context()` — A.11, 4.5
+- `venice.embed()` — A.11, A.30
+- `venice.gguf()` — A.11, Canonicle VIII
+- `venice.hardware.verify()` — A.11, A.23, 4.5.4
+- `venice.infer()` — A.11, Canonicle II
+- `venice.init()` — A.11, 2.7.4
+- `venice.model()` — A.11, Canonicle VIII
+- `venice.sovereign()` — A.11, Canonicle II
+- `version.eol.date()` — A.23, 7.4.4
+
+**W**
+- whitelist — `zero_trace.whitelist()`, 3.1, 6.1.5
+- wgpu — 2.1.2, 3.1.2
+
+**Z**
+- zero_trace codes — A.16, Part VI
+- Zero-Trace Protocol — Part VI
+- ZAP Hosting — 7.1.1, 3.1.7
+
+---
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DOCUMENT BACK SEAL
+
+Authorized:     R.K. Girdhari, Sovereign Architect
+Version:        6.1.3 FINAL
+Build ID:       AUTARCH-OS-v6.1.3-MASTER
+Chain Status:   INTACT
+
+Verify:         genesis verify --document AUTARCH-v6.1.3
+Expected Hash:  SHA3-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+sovereignty.init()
+  → nine_gates.all()
+    → genesis.seal()
+      → DOCUMENT SEALED ✅
+
+"The architecture is law.
+ The code is sovereign.
+ The future is now."
+
+             ⚖️  HAMMURABI CODING COMPANY  ⚖️
+         hcc@hammurabicodingcompany.com
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```

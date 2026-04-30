@@ -1,0 +1,167 @@
+namespace: autarch
+version: "7.0.0"
+sovereignty: maximum
+
+build:
+  target: local
+  workspace: hammurabi-coding-company
+  members:
+    - autarch-core
+    - accordion-be
+    - origami-fe
+    - krypt-db
+    - adhdai
+    - crucible
+    - genesis
+    - monitor
+    - constitution
+    - ramgenie
+    - forge
+    - autarch-ide
+    - soul-garden
+    - sdbp
+    - highway
+    - vanguard
+    - scos-kernel
+    - s-shell
+
+zero_trace:
+  enabled: true
+  ram_only_sessions: true
+  no_persistent_logs: true
+  no_telemetry: true
+  no_third_party_analytics: true
+  auth_server_side_only: true
+
+nine_gates:
+  required: all
+  fail_on: critical,high
+  philosophy_gate: enforced
+
+bsm_c:
+  version: "7.0.0"
+  spec: autarch-ide/spec.bs
+  pipeline:
+    L0: ramgenie.intent.parse()
+    L1: bsm_c.crystallize()
+    L2: forge.compile()
+    L3: crucible.validate()    # Nine Gates
+    L4: genesis.sign()         # ML-DSA-65 (NIST FIPS 204) + SHA-3-256 (NIST FIPS 202)
+  always_active:
+    - monitor.zero_trace()
+    - memory.recall()
+    - tailor.fit()
+    - snowflake.generate()
+  markers:
+    - domain: ramgenie
+      action: intent.parse
+      namespace: ramgenie
+      stage: L0→L1
+    - domain: bsm_c
+      action: crystallize
+      namespace: bsm-c
+      stage: L1→L2
+    - domain: forge
+      action: compile
+      namespace: accordion-be
+      stage: L2→L3
+    - domain: forge
+      action: compile
+      namespace: origami-fe
+      stage: L2→L3
+    - domain: krypt
+      action: init
+      namespace: krypt-db
+      stage: L2→L3
+    - domain: ramgenie
+      action: synthesize
+      namespace: venice
+      stage: L2→L3
+    - domain: memory
+      action: recall
+      namespace: ramgenie
+      stage: always
+    - domain: tailor
+      action: fit
+      namespace: autarch-ide
+      stage: always
+    - domain: snowflake
+      action: generate
+      namespace: autarch-ide
+      stage: always
+    - domain: monitor
+      action: zero_trace
+      namespace: autarch
+      stage: always
+    - domain: crucible
+      action: validate
+      namespace: nine-gates
+      stage: L3→L4
+    - domain: genesis
+      action: sign
+      namespace: autarch
+      stage: L4
+
+venice_ai:
+  code_model: qwen-2.5-coder-32b
+  intent_model: llama-3.3-70b
+  key_source: environment
+
+# ── Accordion.BE entity definitions ──────────────────────────────────────────
+# Each entity auto-generates: CRUD endpoints, audit trail, schema endpoint,
+# SQLite migration, JWT protection, RBAC matrix, and TypeScript types (rspc).
+entities:
+  - name: task
+    soft_delete: true
+    audit: true
+    offline_capable: false
+    fields:
+      - { name: title,    type: string,  required: true,  searchable: true }
+      - { name: done,     type: boolean, required: true,  default: false }
+      - { name: priority, type: enum,    required: false, values: [low, med, high] }
+      - { name: due_date, type: datetime, required: false }
+    relations:
+      - { type: belongs_to, entity: user,    field: assigned_to }
+      - { type: belongs_to, entity: project, field: project_id }
+
+  - name: user
+    soft_delete: true
+    audit: true
+    fields:
+      - { name: email,        type: string, required: true,  unique: true, searchable: true }
+      - { name: display_name, type: string, required: true,  searchable: true }
+      - { name: role,         type: enum,   required: true,  values: [admin, user, guest], default: user }
+      - { name: password_hash, type: string, required: true }
+    permissions:
+      admin: [create, read, update, delete, audit]
+      user:  [read]
+
+  - name: project
+    soft_delete: true
+    audit: true
+    fields:
+      - { name: name,        type: string, required: true, searchable: true }
+      - { name: description, type: text,   required: false }
+      - { name: status,      type: enum,   required: true, values: [active, paused, completed], default: active }
+
+forbidden:
+  patterns:
+    - localStorage
+    - sessionStorage
+    - indexedDB
+    - sendBeacon
+    - document.cookie
+    - firebase
+    - google-analytics
+    - mixpanel
+    - segment
+    - amplitude
+    - sentry.io
+    - hotjar
+    - fullstory
+    - logrocket
+    - fingerprint
+
+company:
+  name: Hammurabi Coding Company
+  contact: hcc@hammurabicodingcompany.com

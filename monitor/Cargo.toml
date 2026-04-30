@@ -1,0 +1,38 @@
+[package]
+name = "monitor"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS — Sovereign Telemetry Dashboard (BSM-C v7.0.0)"
+authors = ["R.K. Girdhari, Hammurabi Coding Company <hcc@hammurabicodingcompany.com>"]
+
+[[bin]]
+name = "monitor"
+path = "src/main.rs"
+
+[lib]
+name = "monitor_lib"
+path = "src/lib.rs"
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+sha3 = { workspace = true }
+zeroize = "1.7"
+highway = { path = "../highway" }
+scos_kernel = { path = "../scos-kernel", package = "scos-kernel" }
+
+[features]
+default = ["zero-trace", "no-telemetry"]
+zero-trace = []
+no-telemetry = []
+
+[dev-dependencies]
+criterion = { workspace = true }

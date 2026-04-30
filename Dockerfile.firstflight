@@ -1,0 +1,7 @@
+FROM rust:slim-bookworm
+RUN apt-get update && apt-get install -y pkg-config libssl-dev libsqlite3-dev && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+RUN rustup target add wasm32-unknown-unknown
+COPY . .
+RUN cargo build --workspace --exclude origami-fe --release && \
+    cargo build -p origami-fe --target wasm32-unknown-unknown --release

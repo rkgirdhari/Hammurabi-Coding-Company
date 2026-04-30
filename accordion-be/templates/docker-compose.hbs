@@ -1,0 +1,44 @@
+# AUTARCH Sovereign — docker-compose.yml
+# BSM-CODE: accordion.deploy.compose()
+# Project: {{project_name}} v{{version}}
+# Usage: docker compose up -d
+
+version: "3.9"
+
+services:
+  accordion-be:
+    build: .
+    image: {{project_name}}-accordion-be:{{version}}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:{{port}}:{{port}}"
+    volumes:
+      - accordion_data:/data
+      - ./.autarch.yaml:/app/.autarch.yaml:ro
+    environment:
+      - ACCORDION_BIND=0.0.0.0:{{port}}
+      - ACCORDION_DB_PATH=/data/autarch.db
+      - RUST_LOG=accordion_be=info
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:{{port}}/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - accordion-be
+
+volumes:
+  accordion_data:
+  caddy_data:
+  caddy_config:

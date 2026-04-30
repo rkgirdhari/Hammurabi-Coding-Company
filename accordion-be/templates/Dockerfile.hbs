@@ -1,0 +1,27 @@
+# AUTARCH Sovereign — Dockerfile
+# BSM-CODE: accordion.deploy.docker()
+# Generated for project: {{project_name}} v{{version}}
+
+FROM rust:slim-bookworm AS builder
+WORKDIR /app
+COPY . .
+RUN cargo build --release --bin accordion-be
+
+FROM debian:bookworm-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libssl3 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /app/target/release/accordion-be /usr/local/bin/accordion-be
+COPY --from=builder /app/.autarch.yaml /app/.autarch.yaml
+
+WORKDIR /app
+EXPOSE {{port}}
+
+ENV ACCORDION_BIND="0.0.0.0:{{port}}"
+ENV ACCORDION_DB_PATH="/data/autarch.db"
+VOLUME ["/data"]
+
+RUN useradd -r -u 1001 -g root accordion
+USER accordion
+CMD ["accordion-be"]

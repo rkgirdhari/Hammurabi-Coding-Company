@@ -1,0 +1,26 @@
+API Key Created
+Your API Key
+
+<REDACTED: VENICE API KEY REMOVED — STORED IN OS KEYRING>
+This key was removed and stored securely in the OS keyring under service `autarch-os` with key `VENICE_API_KEY`.
+
+Make your first request
+
+curl https://api.venice.ai/api/v1/chat/completions \
+
+--header "Authorization: Bearer <SET VIA OS KEYRING: VENICE_API_KEY>" \
+
+--header "Content-Type: application/json" \
+
+--data '\
+{
+
+"model": "venice-uncensored",
+
+"messages": [
+
+{"role": "user", "content": "What makes you different from other AIs?"}
+
+]
+
+}'

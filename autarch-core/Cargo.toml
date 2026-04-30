@@ -1,0 +1,53 @@
+[package]
+name = "autarch-core"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS Core — BSM-C Compiler, Nine Gates, RAMG-CORE (BSM-C v7.0.0)"
+authors = ["Hammurabi Coding Company <hcc@hammurabicodingcompany.com>"]
+
+[[bin]]
+name = "bsm-c"
+path = "src/bsm_c/main.rs"
+
+[lib]
+name = "autarch_core"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+reqwest = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+constitution = { path = "../constitution" }
+krypt-db     = { path = "../krypt-db" }
+genesis      = { path = "../genesis" }
+rand       = { workspace = true }
+sha3       = { workspace = true }
+ml-dsa     = { workspace = true }
+ed25519-dalek = { workspace = true }
+chrono     = { workspace = true }
+hex        = "0.4"
+zeroize    = "1.7"
+
+[features]
+default = ["zero-trace", "no-telemetry"]
+zero-trace = []
+no-telemetry = []
+hardware-keys = []
+venice-ai = []
+
+[[bench]]
+name = "bsm_c_pipeline"
+harness = false
+
+[dev-dependencies]
+criterion = { workspace = true }
+

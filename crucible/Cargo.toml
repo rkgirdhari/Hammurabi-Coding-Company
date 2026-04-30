@@ -1,0 +1,37 @@
+[package]
+name = "crucible"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS — Nine Gates CLI Validator"
+authors = ["Hammurabi Coding Company <hcc@hammurabicodingcompany.com>"]
+
+[lib]
+name = "crucible"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crucible"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+walkdir = "2.4"
+regex = "1.10"
+colored = "2.1"
+tokio = { workspace = true }
+
+[features]
+default = ["zero-trace", "no-telemetry"]
+zero-trace = []
+no-telemetry = []
+hardware-keys = []
+
+[dev-dependencies]
+criterion = { workspace = true }

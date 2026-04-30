@@ -1,0 +1,19 @@
+{
+  "recommendations": [
+    "rust-lang.rust-analyzer",
+    "tauri-apps.tauri-vscode",
+    "serayuzgur.crates",
+    "vadimcn.vscode-lldb",
+    "usernamehw.errorlens",
+    "eamodio.gitlens",
+    "ritwickdey.liveserver",
+    "esbenp.prettier-vscode",
+    "ms-vscode.vscode-typescript-next",
+    "bradlc.vscode-tailwindcss",
+    "formulahendry.auto-rename-tag",
+    "dbaeumer.vscode-eslint",
+    "fill-labs.dependi",
+    "oracle.mysql-shell-for-vs-code",
+    "github.copilot-chat"
+  ]
+}

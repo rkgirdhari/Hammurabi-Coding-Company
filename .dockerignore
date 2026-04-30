@@ -1,0 +1,56 @@
+# Build artifacts
+target/
+build/
+*.rlib
+*.rmeta
+
+# Version control
+.git/
+.gitignore
+.github/
+
+# Documentation (excluded for minimal image)
+*.md
+!README.md
+!CONSTITUTION.md
+*.pdf
+*.sig
+audit*.md
+audit*.txt
+AUTARCH Book/
+docs/
+
+# Frontend (not included in backend runtime)
+origami-fe/node_modules/
+origami-fe/src/
+origami-fe/.next/
+origami-fe/dist/
+
+# IDE
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local dev
+.env
+.env.local
+*.db
+*.sqlite
+.DS_Store
+
+# Docker artifacts
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Temporary files
+.cache/
+.sixth/
+.claude/
+
+# Test coverage
+.tarpaulin-report.html
+*.profraw

@@ -1,0 +1,91 @@
+// AUTARCH BSM-C Spec — autarch-ide v4.0
+// BSM-C Marker: bsm_c.crystallize()
+// Compiled by: CrystalEngine → autarch-ide/spec.bs
+// Zero-Trace: true  |  Article II  |  Nine Gates required
+
+namespace autarch_ide {
+  version: "4.0.0"
+  zero_trace: true
+}
+
+// ── L0 → L1: Intent Parsing ─────────────────────────────────────────────────
+
+intent ramgenie_intent_parse {
+  raw: "ramgenie.intent.parse(source=L0, output=L1)"
+  namespace: "ramgenie"
+  sovereign: "zero-trace"
+}
+
+// ── L1 → L2: Crystallization ────────────────────────────────────────────────
+
+intent bsm_c_crystallize {
+  raw: "bsm_c.crystallize(input=L1, output=L2)"
+  namespace: "bsm-c"
+  sovereign: "zero-trace"
+}
+
+// ── L2 → L3: Forge Compilation ──────────────────────────────────────────────
+
+intent forge_compile_origami_fe {
+  raw: "forge.compile(target=tauri, framework=rust-native)"
+  namespace: "origami-fe"
+  sovereign: "zero-trace"
+}
+
+intent forge_compile_accordion_be {
+  raw: "forge.compile(target=axum, middleware=tower)"
+  namespace: "accordion-be"
+  sovereign: "zero-trace"
+}
+
+intent krypt_init {
+  raw: "krypt.init(encryption=AES-256-GCM, kdf=Argon2id)"
+  namespace: "krypt-db"
+  sovereign: "zero-trace"
+}
+
+intent ramgenie_synthesize {
+  raw: "ramgenie.synthesize(sandbox=true, model=qwen-2.5-coder-32b)"
+  namespace: "venice"
+  sovereign: "zero-trace"
+}
+
+// ── Always Active ────────────────────────────────────────────────────────────
+
+intent memory_recall {
+  raw: "memory.recall(source=ramemory, store=ram-only)"
+  namespace: "ramgenie"
+  sovereign: "zero-trace"
+}
+
+intent tailor_fit {
+  raw: "tailor.fit()"
+  namespace: "autarch-ide"
+  sovereign: "zero-trace"
+}
+
+intent snowflake_generate {
+  raw: "snowflake.generate()"
+  namespace: "autarch-ide"
+  sovereign: "zero-trace"
+}
+
+// ── L3 → L4: Validation & Signing (Mandatory) ────────────────────────────────
+
+intent monitor_zero_trace {
+  raw: "monitor.zero_trace(level=maximum, article=II)"
+  namespace: "autarch"
+  sovereign: "zero-trace"
+}
+
+intent crucible_validate {
+  raw: "crucible.validate(gates=9, fail_fast=false)"
+  namespace: "nine-gates"
+  sovereign: "zero-trace"
+}
+
+intent genesis_sign {
+  raw: "genesis.sign(algorithm=PGP+SHA256, merkle=true)"
+  namespace: "autarch"
+  sovereign: "zero-trace"
+}

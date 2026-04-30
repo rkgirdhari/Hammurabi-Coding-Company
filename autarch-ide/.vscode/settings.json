@@ -1,0 +1,10 @@
+{
+  "[rust]": {
+    "editor.formatOnSave": false
+  },
+  "rust-analyzer.checkOnSave.enable": false,
+  "rust-analyzer.check.enable": false,
+  "rust-analyzer.diagnostics.enable": false,
+  "rust-analyzer.procMacro.enable": false,
+  "rust.useLanguageServer": false
+}

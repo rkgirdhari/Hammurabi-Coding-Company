@@ -1,0 +1,1444 @@
+warning: unused variable: `vault`
+   --> sovereign-escrow\src\wrapper.rs:385:13
+    |
+385 |         let vault = SovereignEscrow::open(TEST_PASSWORD, None);
+    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_vault`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sovereign-escrow` (lib test) generated 1 warning (run `cargo fix --lib -p sovereign-escrow --tests` to apply 1 suggestion)
+warning: variable does not need to be mutable
+   --> krypt-db\src\main.rs:123:17
+    |
+123 |             let mut db = KryptDb::init(args.password.as_bytes(), db_path).await?;
+    |                 ----^^
+    |                 |
+    |                 help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `BootError`
+  --> genesis\src\main.rs:10:5
+   |
+10 |     BootError, ConstitutionVerification, GenesisChain, MachineFingerprint,
+   |     ^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::io::Write`
+   --> genesis\src\sealer.rs:305:9
+    |
+305 |     use std::io::Write;
+    |         ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `krypt-db` (bin "krypt-db" test) generated 1 warning (run `cargo fix --bin "krypt-db" -p krypt-db --tests` to apply 1 suggestion)
+warning: `genesis` (bin "genesis" test) generated 1 warning (run `cargo fix --bin "genesis" -p genesis --tests` to apply 1 suggestion)
+warning: `genesis` (lib test) generated 1 warning (run `cargo fix --lib -p genesis --tests` to apply 1 suggestion)
+warning: unused import: `report::ValidationReport`
+  --> crucible\src\main.rs:10:5
+   |
+10 | use report::ValidationReport;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: trait `Gate` is never used
+  --> crucible\src\gates\mod.rs:61:11
+   |
+61 | pub trait Gate: Send + Sync {
+   |           ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `AstInjectionValidator` is never constructed
+ --> crucible\src\validators\ast_injection.rs:6:12
+  |
+6 | pub struct AstInjectionValidator;
+  |            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new` and `validate` are never used
+  --> crucible\src\validators\ast_injection.rs:9:12
+   |
+ 8 | impl AstInjectionValidator {
+   | -------------------------- associated items in this implementation
+ 9 |     pub fn new() -> Self {
+   |            ^^^
+...
+13 |     pub fn validate(&self, content: &str, file: &str) -> Result<Vec<String>> {
+   |            ^^^^^^^^
+
+warning: `crucible` (bin "crucible" test) generated 4 warnings (run `cargo fix --bin "crucible" -p crucible --tests` to apply 1 suggestion)
+warning: `genesis` (bin "genesis") generated 1 warning (1 duplicate)
+warning: unused import: `std::path::PathBuf`
+   --> scos-kernel\src\scheduler.rs:306:9
+    |
+306 |     use std::path::PathBuf;
+    |         ^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `scos-kernel` (lib test) generated 1 warning (run `cargo fix --lib -p scos-kernel --tests` to apply 1 suggestion)
+warning: unused import: `uuid::Uuid`
+  --> sdbp\src\brfp.rs:13:5
+   |
+13 | use uuid::Uuid;
+   |     ^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `DataCategory` and `TokenType`
+  --> sdbp\src\brfp.rs:20:9
+   |
+20 |         DataCategory, DataOffer, DataRequirements, OfferId, ParticipantId, Proposal, ProposalId,
+   |         ^^^^^^^^^^^^
+21 |         ProposalPhase, SettlementId, SourceKind, TokenType,
+   |                                                  ^^^^^^^^^
+
+warning: unused variable: `provider_id`
+  --> sdbp\src\brfp.rs:65:9
+   |
+65 |         provider_id: ParticipantId,
+   |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_provider_id`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `SignalKind`
+  --> highway\src\router.rs:15:41
+   |
+15 | use crate::signals::{Signal, SignalBus, SignalKind};
+   |                                         ^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `e`
+   --> highway\src\router.rs:178:23
+    |
+178 |             .map_err(|e| HighwayError::IllegalLevelJump {
+    |                       ^ help: if this is intentional, prefix it with an underscore: `_e`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `next_level`
+   --> highway\src\router.rs:185:13
+    |
+185 |         for next_level in &path {
+    |             ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_next_level`
+
+warning: unused imports: `DataCategory` and `TokenType`
+  --> sdbp\src\brfp.rs:20:9
+   |
+20 |         DataCategory, DataOffer, DataRequirements, OfferId, ParticipantId, Proposal, ProposalId,
+   |         ^^^^^^^^^^^^
+21 |         ProposalPhase, SettlementId, SourceKind, TokenType,
+   |                                                  ^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `TokenType`
+   --> sdbp\src\brfp.rs:318:84
+    |
+318 |         types::{DataAsset, DataCategory, DataOffer, DataRequirements, TokenAmount, TokenType},
+    |                                                                                    ^^^^^^^^^
+
+warning: variable does not need to be mutable
+   --> highway\src\lib.rs:361:13
+    |
+361 |         let mut hw = Highway::new();
+    |             ----^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sdbp` (lib) generated 3 warnings (run `cargo fix --lib -p sdbp` to apply 3 suggestions)
+warning: `highway` (lib) generated 3 warnings (run `cargo fix --lib -p highway` to apply 3 suggestions)
+warning: `sdbp` (lib test) generated 3 warnings (1 duplicate) (run `cargo fix --lib -p sdbp --tests` to apply 2 suggestions)
+warning: `highway` (lib test) generated 3 warnings (2 duplicates) (run `cargo fix --lib -p highway --tests` to apply 1 suggestion)
+   Compiling vanguard v7.0.0 (D:\AUTARCH Sovereign\vanguard)
+warning: unused import: `MonitorEventKind`
+ --> monitor\src\fallback\userspace.rs:7:35
+  |
+7 | use crate::events::{MonitorEvent, MonitorEventKind};
+  |                                   ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> monitor\src\fallback\userspace.rs:35:13
+   |
+35 |         let mut violations = Vec::new();
+   |             ----^^^^^^^^^^
+   |             |
+   |             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `pid`
+  --> monitor\src\fallback\userspace.rs:34:39
+   |
+34 |     pub fn check_process_files(&self, pid: u32) -> Vec<MonitorEvent> {
+   |                                       ^^^ help: if this is intentional, prefix it with an underscore: `_pid`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `monitor` (lib) generated 3 warnings (run `cargo fix --lib -p monitor` to apply 3 suggestions)
+warning: `monitor` (lib test) generated 3 warnings (3 duplicates)
+warning: unused `Result` that must be used
+  --> s-shell\src\commands\heartbeat.rs:19:13
+   |
+19 |             shell.heartbeat_mut().pulse(&id);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this `Result` may be an `Err` variant, which should be handled
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+19 |             let _ = shell.heartbeat_mut().pulse(&id);
+   |             +++++++
+
+warning: unused import: `JwtError`
+ --> accordion-be\src\auth\mod.rs:4:23
+  |
+4 | pub use jwt::{Claims, JwtError};
+  |                       ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Permission`
+ --> accordion-be\src\auth\mod.rs:5:16
+  |
+5 | pub use rbac::{Permission, RBACMatrix};
+  |                ^^^^^^^^^^
+
+warning: unused imports: `generate_caddyfile` and `generate_compose`
+ --> accordion-be\src\deploy\mod.rs:4:21
+  |
+4 | pub use caddyfile::{generate_caddyfile, generate_compose};
+  |                     ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+
+warning: unused import: `dockerfile::generate as generate_dockerfile`
+ --> accordion-be\src\deploy\mod.rs:5:9
+  |
+5 | pub use dockerfile::generate as generate_dockerfile;
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `types::*`
+ --> accordion-be\src\schema\mod.rs:5:9
+  |
+5 | pub use types::*;
+  |         ^^^^^^^^
+
+warning: unused imports: `CrdtManager` and `CrdtOp`
+ --> accordion-be\src\sync\mod.rs:5:16
+  |
+5 | pub use crdt::{CrdtManager, CrdtOp};
+  |                ^^^^^^^^^^^  ^^^^^^
+
+warning: unused imports: `DiscoveryManager`, `Peer`, and `Transport`
+ --> accordion-be\src\sync\mod.rs:6:21
+  |
+6 | pub use discovery::{DiscoveryManager, Peer, Transport};
+  |                     ^^^^^^^^^^^^^^^^  ^^^^  ^^^^^^^^^
+
+warning: field `target` is never read
+  --> accordion-be\src\api\bsm_c.rs:10:9
+   |
+ 7 | pub struct CompileRequest {
+   |            -------------- field in this struct
+...
+10 |     pub target: Option<String>, // "rust" | "typescript"
+   |         ^^^^^^
+   |
+   = note: `CompileRequest` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `offline_capable` is never read
+  --> accordion-be\src\api\generator.rs:24:9
+   |
+16 | pub struct EntityState {
+   |            ----------- field in this struct
+...
+24 |     pub offline_capable: bool,
+   |         ^^^^^^^^^^^^^^^
+   |
+   = note: `EntityState` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: variant `Missing` is never constructed
+  --> accordion-be\src\auth\jwt.rs:36:5
+   |
+28 | pub enum JwtError {
+   |          -------- variant in this enum
+...
+36 |     Missing,
+   |     ^^^^^^^
+   |
+   = note: `JwtError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: methods `can_read`, `can_write`, `can_delete`, and `can_audit` are never used
+   --> accordion-be\src\auth\rbac.rs:87:12
+    |
+ 39 | impl RBACMatrix {
+    | --------------- methods in this implementation
+...
+ 87 |     pub fn can_read(&self, role: &str, entity: &str) -> bool {
+    |            ^^^^^^^^
+...
+ 92 |     pub fn can_write(&self, role: &str, entity: &str) -> bool {
+    |            ^^^^^^^^^
+...
+ 98 |     pub fn can_delete(&self, role: &str, entity: &str) -> bool {
+    |            ^^^^^^^^^^
+...
+103 |     pub fn can_audit(&self, role: &str, entity: &str) -> bool {
+    |            ^^^^^^^^^
+
+warning: constant `CADDYFILE_TEMPLATE` is never used
+ --> accordion-be\src\deploy\caddyfile.rs:9:7
+  |
+9 | const CADDYFILE_TEMPLATE: &str = r#"# AUTARCH Sovereign ΓÇö Generated Caddyfile
+  |       ^^^^^^^^^^^^^^^^^^
+
+warning: constant `DOCKER_COMPOSE_TEMPLATE` is never used
+  --> accordion-be\src\deploy\caddyfile.rs:38:7
+   |
+38 | const DOCKER_COMPOSE_TEMPLATE: &str = r#"# AUTARCH Sovereign ΓÇö Generated docker-compose.yml
+   |       ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `generate_caddyfile` is never used
+  --> accordion-be\src\deploy\caddyfile.rs:86:8
+   |
+86 | pub fn generate_caddyfile(schema: &AutarchSchema, domain: &str, port: u16) -> anyhow::Result<String> {
+   |        ^^^^^^^^^^^^^^^^^^
+
+warning: function `generate_compose` is never used
+   --> accordion-be\src\deploy\caddyfile.rs:102:8
+    |
+102 | pub fn generate_compose(schema: &AutarchSchema, port: u16) -> anyhow::Result<String> {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: constant `DOCKERFILE_TEMPLATE` is never used
+ --> accordion-be\src\deploy\dockerfile.rs:9:7
+  |
+9 | const DOCKERFILE_TEMPLATE: &str = r#"# AUTARCH Sovereign ΓÇö Generated Dockerfile
+  |       ^^^^^^^^^^^^^^^^^^^
+
+warning: function `generate` is never used
+  --> accordion-be\src\deploy\dockerfile.rs:54:8
+   |
+54 | pub fn generate(schema: &AutarchSchema, port: u16) -> anyhow::Result<String> {
+   |        ^^^^^^^^
+
+warning: function `validate_namespace` is never used
+ --> accordion-be\src\handlers\validators.rs:4:8
+  |
+4 | pub fn validate_namespace(namespace: &str) -> Result<(), String> {
+  |        ^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_intent` is never used
+  --> accordion-be\src\handlers\validators.rs:17:8
+   |
+17 | pub fn validate_intent(intent: &BsmCIntent) -> Result<(), String> {
+   |        ^^^^^^^^^^^^^^^
+
+warning: function `require_auth` is never used
+  --> accordion-be\src\middleware\auth.rs:13:14
+   |
+13 | pub async fn require_auth(req: Request, next: Next) -> Result<Response, StatusCode> {
+   |              ^^^^^^^^^^^^
+
+warning: struct `ConstitutionLayer` is never constructed
+  --> accordion-be\src\middleware\constitution.rs:20:12
+   |
+20 | pub struct ConstitutionLayer {
+   |            ^^^^^^^^^^^^^^^^^
+
+warning: associated functions `article_i`, `article_ii`, and `enforce` are never used
+  --> accordion-be\src\middleware\constitution.rs:26:12
+   |
+24 | impl ConstitutionLayer {
+   | ---------------------- associated functions in this implementation
+25 |     /// Enforce Article I (Data Sovereignty) on all requests.
+26 |     pub fn article_i() -> Self {
+   |            ^^^^^^^^^
+...
+31 |     pub fn article_ii() -> Self {
+   |            ^^^^^^^^^^
+...
+36 |     pub fn enforce(articles: Vec<Article>) -> Self {
+   |            ^^^^^^^
+
+warning: function `constitution_check` is never used
+  --> accordion-be\src\middleware\constitution.rs:43:14
+   |
+43 | pub async fn constitution_check(req: Request<Body>, next: Next) -> Response {
+   |              ^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_REQUESTS_PER_WINDOW` is never used
+  --> accordion-be\src\middleware\rate_limit.rs:19:7
+   |
+19 | const MAX_REQUESTS_PER_WINDOW: usize = 2;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `WINDOW_DURATION` is never used
+  --> accordion-be\src\middleware\rate_limit.rs:20:7
+   |
+20 | const WINDOW_DURATION: Duration = Duration::from_secs(1);
+   |       ^^^^^^^^^^^^^^^
+
+warning: struct `RateLimiter` is never constructed
+  --> accordion-be\src\middleware\rate_limit.rs:23:12
+   |
+23 | pub struct RateLimiter {
+   |            ^^^^^^^^^^^
+
+warning: struct `RateLimiterState` is never constructed
+  --> accordion-be\src\middleware\rate_limit.rs:27:8
+   |
+27 | struct RateLimiterState {
+   |        ^^^^^^^^^^^^^^^^
+
+warning: associated items `new` and `check_and_record` are never used
+  --> accordion-be\src\middleware\rate_limit.rs:33:12
+   |
+32 | impl RateLimiter {
+   | ---------------- associated items in this implementation
+33 |     pub fn new() -> Self {
+   |            ^^^
+...
+43 |     pub fn check_and_record(&self, client_key: &str) -> bool {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: function `rate_limit_middleware` is never used
+  --> accordion-be\src\middleware\rate_limit.rs:70:14
+   |
+70 | pub async fn rate_limit_middleware(
+   |              ^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `AutarchNamespace` is never constructed
+ --> accordion-be\src\models\schemas.rs:4:12
+  |
+4 | pub struct AutarchNamespace {
+  |            ^^^^^^^^^^^^^^^^
+
+warning: struct `BsmCIntent` is never constructed
+  --> accordion-be\src\models\schemas.rs:12:12
+   |
+12 | pub struct BsmCIntent {
+   |            ^^^^^^^^^^
+
+warning: enum `IntentLevel` is never used
+  --> accordion-be\src\models\schemas.rs:19:10
+   |
+19 | pub enum IntentLevel {
+   |          ^^^^^^^^^^^
+
+warning: struct `ValidationResult` is never constructed
+  --> accordion-be\src\models\schemas.rs:28:12
+   |
+28 | pub struct ValidationResult {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: struct `CrdtManager` is never constructed
+   --> accordion-be\src\sync\crdt.rs:125:12
+    |
+125 | pub struct CrdtManager {
+    |            ^^^^^^^^^^^
+
+warning: associated items `new`, `register`, `apply_ops`, `entity`, and `entity_mut` are never used
+   --> accordion-be\src\sync\crdt.rs:131:12
+    |
+130 | impl CrdtManager {
+    | ---------------- associated items in this implementation
+131 |     pub fn new(peer_id: &str) -> Self {
+    |            ^^^
+...
+139 |     pub fn register(&mut self, entity: &str) {
+    |            ^^^^^^^^
+...
+147 |     pub fn apply_ops(&mut self, ops: &[CrdtOp]) {
+    |            ^^^^^^^^^
+...
+155 |     pub fn entity(&self, name: &str) -> Option<&EntityCrdt> {
+    |            ^^^^^^
+...
+159 |     pub fn entity_mut(&mut self, name: &str) -> Option<&mut EntityCrdt> {
+    |            ^^^^^^^^^^
+
+warning: struct `Peer` is never constructed
+  --> accordion-be\src\sync\discovery.rs:11:12
+   |
+11 | pub struct Peer {
+   |            ^^^^
+
+warning: enum `Transport` is never used
+  --> accordion-be\src\sync\discovery.rs:26:10
+   |
+26 | pub enum Transport {
+   |          ^^^^^^^^^
+
+warning: struct `DiscoveryManager` is never constructed
+  --> accordion-be\src\sync\discovery.rs:39:12
+   |
+39 | pub struct DiscoveryManager {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `peers`, `add_peer`, `remove_peer`, `start_mdns_browse`, and `advertise_mdns` are never used
+  --> accordion-be\src\sync\discovery.rs:45:12
+   |
+44 | impl DiscoveryManager {
+   | --------------------- associated items in this implementation
+45 |     pub fn new(local_peer_id: &str) -> Self {
+   |            ^^^
+...
+53 |     pub fn peers(&self) -> &[Peer] {
+   |            ^^^^^
+...
+58 |     pub fn add_peer(&mut self, peer: Peer) {
+   |            ^^^^^^^^
+...
+70 |     pub fn remove_peer(&mut self, peer_id: &str) {
+   |            ^^^^^^^^^^^
+...
+76 |     pub async fn start_mdns_browse(&self) {
+   |                  ^^^^^^^^^^^^^^^^^
+...
+84 |     pub async fn advertise_mdns(&self, port: u16) {
+   |                  ^^^^^^^^^^^^^^
+
+warning: function `apply_and_persist` is never used
+  --> accordion-be\src\sync\merge.rs:17:14
+   |
+17 | pub async fn apply_and_persist(
+   |              ^^^^^^^^^^^^^^^^^
+
+warning: struct `MergeReport` is never constructed
+  --> accordion-be\src\sync\merge.rs:68:12
+   |
+68 | pub struct MergeReport {
+   |            ^^^^^^^^^^^
+
+warning: `s-shell` (lib) generated 1 warning
+warning: `s-shell` (lib test) generated 1 warning (1 duplicate)
+warning: `accordion-be` (bin "accordion-be" test) generated 41 warnings (run `cargo fix --bin "accordion-be" -p accordion-be --tests` to apply 7 suggestions)
+warning: unused import: `uuid::Uuid`
+  --> vanguard\src\core.rs:13:5
+   |
+13 | use uuid::Uuid;
+   |     ^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary parentheses around index expression
+   --> vanguard\src\intelligence\cipher.rs:170:31
+    |
+170 |         out.push(BASE64_CHARS[(b0 >> 2)] as char);
+    |                               ^       ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+170 -         out.push(BASE64_CHARS[(b0 >> 2)] as char);
+170 +         out.push(BASE64_CHARS[b0 >> 2] as char);
+    |
+
+warning: unused imports: `SPLIT_DENOMINATOR`, `TREASURY_NUMERATOR`, and `USER_NUMERATOR`
+  --> vanguard\src\field\signal.rs:24:36
+   |
+24 | use sovereign_escrow::settlement::{TREASURY_NUMERATOR, SPLIT_DENOMINATOR, USER_NUMERATOR};
+   |                                    ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: `vanguard` (lib) generated 3 warnings (run `cargo fix --lib -p vanguard` to apply 3 suggestions)
+warning: unused import: `AgentRuntime`
+  --> vanguard\tests\truth_of_code.rs:22:12
+   |
+22 |     core::{AgentRuntime, AgentRuntimeTable, AgentState},
+   |            ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `vanguard::AgentId`
+   --> vanguard\src\main.rs:189:17
+    |
+189 |             use vanguard::AgentId;
+    |                 ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> vanguard\tests\truth_of_code.rs:299:9
+    |
+299 |     let mut s      = Settlement::new();
+    |         ----^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `vanguard` (bin "vanguard" test) generated 1 warning (run `cargo fix --bin "vanguard" -p vanguard --tests` to apply 1 suggestion)
+warning: `vanguard` (test "truth_of_code") generated 2 warnings (run `cargo fix --test "truth_of_code" -p vanguard` to apply 2 suggestions)
+warning: `vanguard` (lib test) generated 2 warnings (2 duplicates)
+warning: `vanguard` (bin "vanguard") generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.98s
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\accordion_be-cd96fb4150175693.exe)
+
+running 17 tests
+test auth::jwt::tests::test_extract_bearer ... ok
+test auth::rbac::tests::test_default_grants ... ok
+test db::migrations::tests::test_audit_table_ddl ... ok
+test db::jsonb::tests::test_fold_string_passthrough ... ok
+test db::jsonb::tests::test_deep_merge ... ok
+test db::jsonb::tests::test_compress_ratio ... ok
+test schema::validator::tests::test_valid_schema_passes ... ok
+test schema::validator::tests::test_invalid_identifier_rejected ... ok
+test db::migrations::tests::test_table_ddl_contains_entity_name ... ok
+test auth::jwt::tests::test_wrong_secret_rejected ... ok
+test schema::validator::tests::test_enum_without_values_rejected ... ok
+test auth::jwt::tests::test_generate_and_verify ... ok
+test db::jsonb::tests::test_fold_unfold_roundtrip ... ok
+test auth::rbac::tests::test_unknown_role_denied ... ok
+test sync::crdt::tests::test_lww_conflict_resolution ... ok
+test sync::crdt::tests::test_set_and_materialize ... ok
+test sync::crdt::tests::test_drain_pending ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\accordion_be-08de79ad3c5109eb.exe)
+
+running 17 tests
+test auth::jwt::tests::test_extract_bearer ... ok
+test db::jsonb::tests::test_fold_string_passthrough ... ok
+test db::jsonb::tests::test_compress_ratio ... ok
+test db::jsonb::tests::test_deep_merge ... ok
+test auth::rbac::tests::test_unknown_role_denied ... ok
+test db::migrations::tests::test_audit_table_ddl ... ok
+test auth::rbac::tests::test_default_grants ... ok
+test db::migrations::tests::test_table_ddl_contains_entity_name ... ok
+test db::jsonb::tests::test_fold_unfold_roundtrip ... ok
+test schema::validator::tests::test_enum_without_values_rejected ... ok
+test schema::validator::tests::test_valid_schema_passes ... ok
+test auth::jwt::tests::test_wrong_secret_rejected ... ok
+test sync::crdt::tests::test_drain_pending ... ok
+test auth::jwt::tests::test_generate_and_verify ... ok
+test sync::crdt::tests::test_lww_conflict_resolution ... ok
+test schema::validator::tests::test_invalid_identifier_rejected ... ok
+test sync::crdt::tests::test_set_and_materialize ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\adhdai-00d99fd177280bad.exe)
+
+running 2 tests
+test throttler::tests::test_throttler_allows_up_to_limit ... ok
+test throttler::tests::test_throttler_resets_after_window ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\adhdai-0f161f9fc2f335b9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\autarch_core-8fadbf90fd33f22e.exe)
+
+running 60 tests
+test bsm_c::fold::tests::bsm_marker_format ... ok
+test bsm_c::fold::tests::collapse_is_irreversible ... ok
+test bsm_c::fold::tests::direct_collapse_wipes_content ... ok
+test bsm_c::forensics::tests::chain_integrity_passes ... ok
+test bsm_c::forensics::tests::append_and_sequence ... ok
+test bsm_c::forensics::tests::critical_event_severity ... ok
+test bsm_c::fold::tests::unfold_to_latent_to_collapsed ... ok
+test bsm_c::crystal::tests::infra_markers_from_descriptor ... ok
+test bsm_c::crystal::tests::genesis_uses_mldsa_sha3 ... ok
+test bsm_c::crystal::tests::sovereignty_score_gte_80_full_stack ... ok
+test bsm_c::crystal::tests::legacy_crystallize_path_works ... ok
+test bsm_c::forensics::tests::export_ndjson_is_parseable ... ok
+test bsm_c::crystal::tests::each_marker_has_sha3_hash ... ok
+test bsm_c::forensics::tests::first_entry_has_no_chain_hash ... ok
+test bsm_c::hourglass::tests::commons_asset_get_returns_none_when_expired ... ok
+test bsm_c::crystal::tests::mandatory_markers_always_present ... ok
+test bsm_c::forensics::tests::tampered_chain_fails ... ok
+test bsm_c::hourglass::tests::expired_hourglass_fails_gate ... ok
+test bsm_c::hourglass::tests::commons_asset_purge_wipes_payload ... ok
+test bsm_c::hourglass::tests::new_hourglass_starts_flowing ... ok
+test bsm_c::hourglass::tests::purge_produces_receipt ... ok
+test bsm_c::crystal::tests::bsm_source_contains_hash_field ... ok
+test bsm_c::hourglass::tests::sovereign_hourglass_never_expires ... ok
+test bsm_c::hourglass::tests::zero_duration_is_rejected ... ok
+test bsm_c::crystal::tests::crystal_hash_changes_when_infra_differs ... ok
+test bsm_c::providence::tests::lineage_string_format ... ok
+test bsm_c::providence::tests::root_node_verifies_correctly ... ok
+test bsm_c::providence::tests::chain_integrity ... ok
+test bsm_c::sovereignty_points::tests::all_points_have_unique_codes ... ok
+test bsm_c::providence::tests::terminal_marker_is_last ... ok
+test bsm_c::sovereignty_points::tests::display_includes_code_and_label ... ok
+test bsm_c::providence::tests::tampered_chain_fails_integrity ... ok
+test bsm_c::crystal::tests::crystal_hash_is_deterministic ... ok
+test bsm_c::sovereignty_points::tests::hard_kill_points_are_subset_of_all ... ok
+test network::tests::audit_log_never_stores_plaintext_destination ... ok
+test network::tests::audit_log_counts_correctly ... ok
+test network::tests::bridge_allows_venice_ai ... ok
+test network::tests::bridge_to_mesh_allowed ... ok
+test network::tests::bridge_transition_requires_opt_in ... ok
+test network::tests::bridge_blocks_non_venice ... ok
+test network::tests::downgrade_to_isolation_always_allowed ... ok
+test network::tests::isolation_audit_log_records_attempts ... ok
+test network::tests::isolation_blocks_all_outbound ... ok
+test network::tests::mesh_transition_no_opt_in_required ... ok
+test network::tests::mesh_blocks_clearnet ... ok
+test network::tests::mesh_allows_local_and_sovereign ... ok
+test network::tests::tier_display_strings ... ok
+test nine_gates::tests::gauntlet_not_sovereign_on_first_failure ... ok
+test nine_gates::tests::gauntlet_sovereign_when_all_pass ... ok
+test nine_gates::tests::nine_gates_in_order ... ok
+test nine_gates::tests::only_terminus_is_hard_kill ... ok
+test venice::bridge_gate::tests::blocks_analytics_pattern ... ok
+test venice::bridge_gate::tests::blocks_exfiltration_pattern ... ok
+test venice::bridge_gate::tests::blocks_fingerprinting_pattern ... ok
+test venice::bridge_gate::tests::blocks_without_opt_in ... ok
+test venice::bridge_gate::tests::clean_prompt_passes_when_opted_in ... ok
+test sovereignty::tests::init_rejects_empty_passphrase ... ok
+test sovereignty::tests::init_rejects_bad_signature ... ok
+test sovereignty::tests::session_wipes_on_drop ... ok
+test sovereignty::tests::init_succeeds_with_valid_inputs ... ok
+
+test result: ok. 60 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running unittests src\bsm_c\main.rs (C:\autarch-target\debug\deps\bsm_c-960fc3dec6f29a34.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\autarch_ide-86043fbb8258ac2e.exe)
+
+running 4 tests
+test pipeline::tests::test_pipeline_rejects_no_session ... ok
+test pipeline::tests::test_recall_seeds_from_memory ... ok
+test pipeline::tests::test_pipeline_run_dry ... ok
+test pipeline::tests::test_pipeline_tauri_stack ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\autarch_ide-38df5030959fd4be.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\constitution-039726ae75a93b90.exe)
+
+running 8 tests
+test tests::tests::test_all_articles_display ... ok
+test tests::tests::test_article_i_passes_when_condition_true ... ok
+test tests::tests::test_article_ii_fails_on_violation ... ok
+test tests::tests::test_error_message_contains_article ... ok
+test tests::tests::test_no_hardcoded_secrets_clean ... ok
+test tests::tests::test_no_hardcoded_secrets_detects_aws_key ... ok
+test tests::tests::test_no_hardcoded_secrets_detects_sk_key ... ok
+test tests::tests::test_sovereign_error_no_panic ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\crucible-d7a917b6b01dcc93.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\crucible-c15d1e49251cce1f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\forge_lib-11c61814434e9568.exe)
+
+running 8 tests
+test compiler::tests::test_empty_markers_returns_error ... ok
+test manifest::tests::manifest_entry_computes_correct_hash ... ok
+test manifest::tests::different_content_produces_different_manifest_hash ... ok
+test manifest::tests::display_summary_contains_key_fields ... ok
+test manifest::tests::manifest_verify_detects_tampering ... ok
+test manifest::tests::manifest_hash_covers_all_entries ... ok
+test compiler::tests::test_cargo_toml_has_sovereignty_features ... ok
+test compiler::tests::test_compile_full_stack ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\forge-ddf1474b8ecd228e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\manifest_tests.rs (C:\autarch-target\debug\deps\manifest_tests-49a8aea23cc8dc79.exe)
+
+running 13 tests
+test different_content_produces_different_hashes ... ok
+test manifest_entry_hash_is_deterministic ... ok
+test corrupted_manifest_hash_field_fails_verification ... ok
+test manifest_entry_size_bytes_matches_content_length ... ok
+test display_summary_contains_all_required_fields ... ok
+test manifest_entry_uses_sha3_256_algorithm ... ok
+test empty_manifest_verifies_correctly ... ok
+test sha3_256_output_is_256_bits ... ok
+test fresh_manifest_passes_verification ... ok
+test identical_entries_produce_identical_manifest_hash ... ok
+test manifest_hash_covers_all_files_atomically ... ok
+test single_byte_content_change_changes_manifest_hash ... ok
+test tampered_entry_hash_fails_verification ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\genesis_lib-f35e27070c74f4e8.exe)
+
+running 21 tests
+test chain::tests::empty_passphrase_is_refused ... ok
+test merkle::tests::hash_bytes_produces_sha3_hex ... ok
+test provenance::tests::test_sbom_contains_all_crates ... ok
+test provenance::tests::test_provenance_bundle_roundtrip ... ok
+test provenance::tests::test_manifest_has_unique_build_ids ... ok
+test sealer::tests::aggregate_hash_deterministic ... ok
+test sealer::tests::aggregate_hash_changes_when_crystal_changes ... ok
+test merkle::tests::sha3_root_is_deterministic ... ok
+test sealer::tests::seal_workspace_missing_path_returns_error ... ok
+test self_copy::tests::test_self_copy_verifies_integrity ... ok
+test chain::tests::tampered_signature_triggers_constitution_mismatch ... ok
+test chain::tests::tampered_constitution_triggers_mismatch ... ok
+test chain::tests::clean_boot_has_no_kill_events ... ok
+test chain::tests::root_hash_is_not_serializable ... ok
+test chain::tests::root_hash_is_64_char_sha3 ... ok
+test chain::tests::wrong_pubkey_triggers_mismatch ... ok
+test chain::tests::different_passwords_produce_different_roots ... ok
+test chain::tests::verify_chain_block_detects_tampering ... ok
+test chain::tests::append_produces_valid_chain_block ... ok
+test chain::tests::chain_block_linked_to_wrong_root_fails_verification ... ok
+test sealer::tests::seal_workspace_produces_seal_file ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\genesis-47503f6c43ed2b54.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tamper_detection.rs (C:\autarch-target\debug\deps\tamper_detection-a3067dba92381ce3.exe)
+
+running 6 tests
+test test_untampered_artifact_verifies_ok ... ok
+test test_hash_verification_fails_after_tamper ... ok
+test test_tampered_hash_mismatch ... ok
+test test_provenance_bundle_persists_correctly ... ok
+test test_merkle_root_changes_on_append ... ok
+test test_merkle_log_roundtrip_integrity ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\highway-d5f574c96e656a1b.exe)
+
+running 46 tests
+test lanes::tests::lane_enqueue_dequeue ... ok
+test lanes::tests::lane_capacity_enforced ... ok
+test interchange::tests::cannot_elevate_l4 ... ok
+test levels::tests::illegal_downward_transition ... ok
+test lanes::tests::pool_acquires_correct_lane ... ok
+test levels::tests::level_ordering ... ok
+test load_balancer::tests::dispatch_and_complete ... ok
+test load_balancer::tests::low_sovereignty_packet_rejected ... ok
+test levels::tests::transition_path_l0_to_l4 ... ok
+test interchange::tests::step_up_l0_to_l1 ... ok
+test metrics::tests::latency_percentiles ... ok
+test levels::tests::packet_has_payload ... ok
+test load_balancer::tests::no_eligible_node_for_wrong_level ... ok
+test metrics::tests::record_and_snapshot ... ok
+test load_balancer::tests::round_robin_distributes_across_nodes ... ok
+test metrics::tests::rejection_rate_calculation ... ok
+test interchange::tests::full_l0_to_l4_pipeline ... ok
+test router::tests::metrics_updated_after_routing ... ok
+test router::tests::elevate_l0_to_l2 ... ok
+test router::tests::route_rejects_banned_namespace ... ok
+test router::tests::route_rejects_low_sovereignty ... ok
+test router::tests::elevation_signals_are_broadcast ... ok
+test router::tests::route_valid_l0_packet ... ok
+test router::tests::elevate_l0_to_l3_traverses_intermediate_levels ... ok
+test signals::tests::broadcast_reaches_all_subscribers ... ok
+test signals::tests::bus_shutdown_blocks_broadcast ... ok
+test signals::tests::recent_signals_ordered_latest_first ... ok
+test signals::tests::kind_filter_is_respected ... ok
+test router::tests::elevate_l0_to_l4_full_pipeline ... ok
+test tests::highway_banned_namespace_enforced ... ok
+test tests::highway_broadcast_custom_signal ... ok
+test tests::highway_lane_stats_populated ... ok
+test tests::highway_metrics_track_rejections ... ok
+test tests::highway_metrics_track_routing ... ok
+test tests::highway_new_and_route ... ok
+test tests::highway_sovereignty_enforced ... ok
+test toll_gate::tests::banned_namespace_firebase_rejected ... ok
+test tests::highway_sovereignty_score_starts_perfect ... ok
+test toll_gate::tests::empty_namespace_rejected ... ok
+test tests::highway_elevate_to_l4 ... ok
+test toll_gate::tests::l0_can_target_l1 ... ok
+test toll_gate::tests::l0_cannot_jump_to_l3 ... ok
+test tests::highway_signals_on_elevation ... ok
+test toll_gate::tests::low_sovereignty_rejected ... ok
+test toll_gate::tests::rate_limit_enforced ... ok
+test toll_gate::tests::valid_packet_passes ... ok
+
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\highway-faf41cdae3d48c47.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\krypt_db-f9d92cb21656a510.exe)
+
+running 29 tests
+test security_wipe::tests::execute_wipe_zeroizes_buffers ... ok
+test keys::signing::tests::pkcs8_roundtrip ... ok
+test security_wipe::tests::check_safety_ok_when_no_chord_and_file_present ... ok
+test security_wipe::tests::key_chord_triggers_immediately ... ok
+test security_wipe::tests::sentinel_hash_is_deterministic ... ok
+test keys::signing::tests::generate_sign_verify_roundtrip ... ok
+test keys::signing::tests::tampered_message_fails_verify ... ok
+test security_wipe::tests::zeroize_clears_buffer ... ok
+test keys::sealing::tests::sovereign_seal_unseal_roundtrip ... ok
+test keys::sealing::tests::tampered_kem_ciphertext_fails_decrypt ... ok
+test zero_trace::protocol::tests::burn_triggers_on_fifth_failure ... ok
+test zero_trace::protocol::tests::custom_threshold ... ok
+test zero_trace::protocol::tests::failure_counter_increments ... ok
+test zero_trace::protocol::tests::success_resets_counter ... ok
+test keys::sealing::tests::different_vaults_cannot_unseal_each_others_blobs ... ok
+test keys::signing::tests::sovereign_identity_generate ... ok
+test keys::signing::tests::ed25519_compat_sign ... ok
+test keys::signing::tests::mldsa_sign_verify_roundtrip ... ok
+test keys::signing::tests::mldsa_wrong_message_fails_verify ... ok
+test security_wipe::tests::panic_lock_prevents_double_wipe ... ok
+test security_wipe::tests::missing_file_returns_false ... ok
+test security_wipe::tests::execute_wipe_destroys_security_file ... ok
+test security_wipe::tests::tampered_file_returns_false ... ok
+test security_wipe::tests::valid_file_verify_roundtrip ... ok
+test zero_trace::protocol::tests::burn_storage_wipes_cipher_with_no_file ... ok
+test zero_trace::protocol::tests::burn_storage_multi_pass_overwrites_file ... ok
+test keys::sealing::tests::wrong_passphrase_fails_unseal ... ok
+test keys::sealing::tests::tampered_blob_fails_unseal ... ok
+test keys::sealing::tests::seal_and_unseal_roundtrip ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.99s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\krypt_db-05aa06447e73588f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\monitor_lib-9ec710b1efcc91ec.exe)
+
+running 13 tests
+test dashboard::tests::dashboard_event_bus_record_and_drain ... ok
+test dashboard::tests::dashboard_collect_includes_pending_event_count ... ok
+test dashboard::tests::dashboard_collect_returns_sealed_snapshot ... ok
+test dashboard::tests::dashboard_last_snapshot_updated_after_collect ... ok
+test events::tests::event_bus_recent_does_not_drain ... ok
+test dashboard::tests::dashboard_highway_snapshot_wired ... ok
+test events::tests::monitor_event_has_unique_ids ... ok
+test metrics::tests::seal_is_deterministic_for_same_data ... ok
+test metrics::tests::empty_snapshot_seals_and_verifies ... ok
+test events::tests::event_bus_push_and_drain ... ok
+test metrics::tests::highway_snapshot_included_in_seal ... ok
+test events::tests::event_bus_ring_buffer_drops_oldest ... ok
+test metrics::tests::tampered_snapshot_fails_seal_check ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\monitor-fd7eb5a02042a3eb.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\ramgenie-614c192faaefd190.exe)
+
+running 18 tests
+test diem_gate::tests::dev_mode_returns_max_balance ... ok
+test diem_gate::tests::compute_diem_mint_with_remainder ... ok
+test diem_gate::tests::burn_dev_mode_returns_commitment_no_disk_write ... ok
+test diem_gate::tests::compute_diem_mint_standard_rate ... ok
+test intent::parser::tests::test_no_panic_on_max_length ... ok
+test intent::parser::tests::test_parse_too_short ... ok
+test intent::parser::tests::test_parse_basic_intent ... ok
+test intent::parser::tests::test_derive_domain_ide ... ok
+test memory::recall::tests::test_recall_by_namespace ... ok
+test memory::recall::tests::test_recall_by_tag ... ok
+test intent::parser::tests::test_recall_from_history ... ok
+test memory::recall::tests::test_seeded_patterns_loaded ... ok
+test memory::recall::tests::test_remember_custom_pattern ... ok
+test memory::recall::tests::test_usage_count_sorting ... ok
+test diem_gate::tests::check_and_reserve_insufficient ... ok
+test diem_gate::tests::participant_not_found_error ... ok
+test diem_gate::tests::check_and_reserve_sufficient ... ok
+test diem_gate::tests::burn_deducts_balance_and_returns_commitment ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\ramgenie-1c3763cc2505f947.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\diem_gate_tests.rs (C:\autarch-target\debug\deps\diem_gate_tests-b5b5f837386b559a.exe)
+
+running 14 tests
+test vvv_to_diem_sovereign_exchange_rate ... ok
+test zero_vvv_mints_zero_diem ... ok
+test dev_mode_bypasses_session_file ... ok
+test vvv_remainder_is_preserved ... ok
+test gate_blocks_when_balance_below_cost ... ok
+test unknown_participant_returns_not_found ... ok
+test gate_prevents_inference_on_empty_wallet ... ok
+test gate_blocks_zero_balance_participant ... ok
+test burn_commitment_is_zero_trace_cryptographic_receipt ... ok
+test gate_allows_exact_balance_match ... ok
+test burn_deducts_exact_amount_and_persists_to_session ... ok
+test reservation_consumed_by_burn_produces_commitment ... ok
+test burn_does_not_corrupt_other_participants ... ok
+test sequential_burns_chain_correctly ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\s_shell-5b20f925926601d2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\s_shell-89e1b98fd1bb211b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\scos_kernel-6e49e1a81b9e90e3.exe)
+
+running 43 tests
+test axioms::tests::axiom_count_matches_all_array ... ok
+test axioms::tests::axiom_ids_have_unique_article_refs ... ok
+test heartbeat::tests::deregister_removes_from_monitor ... ok
+test heartbeat::tests::pulse_on_unknown_process_returns_error ... ok
+test axioms::tests::clearance_sha3_is_deterministic_for_same_axioms ... ok
+test axioms::tests::clearance_sha3_changes_on_fail ... ok
+test heartbeat::tests::register_and_pulse_resets_stale ... ok
+test kernel::tests::compute_boot_sha3_differs_on_passphrase_change ... ok
+test kernel::tests::compute_boot_sha3_is_deterministic ... ok
+test heartbeat::tests::epoch_ms_is_nonzero_and_increasing ... ok
+test panic::tests::empty_message_returns_error ... ok
+test panic::tests::handle_panic_returns_verified_report ... ok
+test panic::tests::panic_report_tamper_detection ... ok
+test panic::tests::seal_report_produces_valid_seal ... ok
+test panic::tests::seal_sha3_differs_on_message_change ... ok
+test panic::tests::seal_sha3_is_deterministic_for_same_inputs ... ok
+test heartbeat::tests::pulse_clears_stale ... ok
+test heartbeat::tests::stale_process_detected_by_check_all ... ok
+test ipc::tests::no_mailbox_returns_no_mailbox_error ... ok
+test kernel::tests::boot_sha3_verified_with_same_passphrase ... ok
+test kernel::tests::double_init_returns_error ... ok
+test ipc::tests::unsigned_message_is_dropped ... ok
+test kernel::tests::init_succeeds_and_issues_kernel_ready ... ok
+test kernel::tests::terminated_kernel_refuses_init ... ok
+test session::tests::sign_message_differs_on_purpose_change ... ok
+test session::tests::sign_message_is_deterministic ... ok
+test ipc::tests::register_mailbox_and_check_count ... ok
+test scheduler::tests::quarantine_skipped_by_tick ... ok
+test axioms::tests::all_nine_axioms_pass ... ok
+test scheduler::tests::active_count_excludes_quarantined_and_exited ... ok
+test ipc::tests::wrong_purpose_token_is_dropped ... ok
+test ipc::tests::send_and_poll_valid_message ... ok
+test kernel::tests::terminate_transitions_to_terminated ... ok
+test session::tests::kernel_session_open_and_seal ... ok
+test scheduler::tests::max_consecutive_ticks_rotates_to_back ... ok
+test scheduler::tests::spawn_requires_kernel_ready ... ok
+test session::tests::token_issue_and_verify_roundtrip ... ok
+test session::tests::token_wrong_identity_fails_verify ... ok
+test ipc::tests::poll_empty_mailbox_returns_empty_vec ... ok
+test scheduler::tests::tick_advances_queue ... ok
+test scheduler::tests::system_priority_inserts_at_front ... ok
+test session::tests::token_purpose_binding ... ok
+test ipc::tests::payload_hash_mismatch_drops_message ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\scos_kernel-72ffbd6020426ad3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\sdbp-5a9f06bfecc21130.exe)
+
+running 34 tests
+test blind_auction::tests::non_zero_trace_asset_rejected ... ok
+test brfp::tests::finalized_proposal_cannot_be_selected_again ... ok
+test brfp::tests::over_budget_offer_does_not_match ... ok
+test blind_auction::tests::commitment_mismatch_on_reveal ... ok
+test blind_auction::tests::reserve_not_met_returns_error ... ok
+test brfp::tests::wrong_category_does_not_match ... ok
+test brfp::tests::full_brfp_lifecycle ... ok
+test commitment::tests::empty_nonce_rejected ... ok
+test blind_auction::tests::full_auction_lifecycle_single_bidder ... ok
+test blind_auction::tests::multiple_bidders_highest_wins ... ok
+test commitment::tests::registry_prevents_duplicate_commitment ... ok
+test commitment::tests::round_trip_commitment ... ok
+test commitment::tests::sha3_hex_is_deterministic ... ok
+test commitment::tests::invalid_commitment_format_rejected ... ok
+test payload::tests::debug_output_is_redacted ... ok
+test payload::tests::each_lock_produces_unique_nonce_and_ciphertext ... ok
+test payload::tests::tampered_ciphertext_fails_authentication ... ok
+test payload::tests::escrow_release_then_unlock ... ok
+test payload::tests::lock_and_unlock_round_trip ... ok
+test payload::tests::wrong_key_fails_decryption ... ok
+test protocol::tests::abort_releases_escrow ... ok
+test payload::tests::escrow_deposit_and_release ... ok
+test protocol::tests::kernel_not_ready_blocks_auction_open ... ok
+test protocol::tests::end_to_end_rfp_via_protocol ... ok
+test settlement::tests::abort_returns_funds_to_buyer ... ok
+test protocol::tests::end_to_end_auction_via_protocol ... ok
+test protocol::tests::session_snapshot_round_trip ... ok
+test settlement::tests::double_execute_is_rejected ... ok
+test settlement::tests::execute_settlement_transfers_funds ... ok
+test token::tests::credit_and_debit ... ok
+test token::tests::debit_insufficient_fails ... ok
+test token::tests::escrow_consume_transfers_to_recipient ... ok
+test token::tests::escrow_lock_and_release ... ok
+test token::tests::vvv_metered_access_fee ... ok
+
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\sdbp-e4ddeec5a0614a9a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vault_tests.rs (C:\autarch-target\debug\deps\vault_tests-300b8749e974c871.exe)
+
+running 9 tests
+test ciphertext_length_includes_auth_tag ... ok
+test tampered_ciphertext_rejected_by_aead ... ok
+test wrong_key_returns_decryption_failed ... ok
+test unique_key_and_nonce_per_lock_call ... ok
+test tampered_auth_tag_rejected_by_aead ... ok
+test escrow_covenant_full_roundtrip ... ok
+test escrow_key_debug_never_leaks_raw_bytes ... ok
+test escrow_release_is_single_use ... ok
+test multiple_assets_held_and_released_independently ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\soul_garden-28f49514a7d9b5d7.exe)
+
+running 32 tests
+test compost::tests::compost_zeroizes_name ... ok
+test compost::tests::compost_marks_entity ... ok
+test compost::tests::compost_zeroizes_spec ... ok
+test compost::tests::compost_records_transition ... ok
+test compost::tests::double_compost_is_error ... ok
+test garden::tests::advance_not_found ... ok
+test garden::tests::advance_seed_to_sprout ... ok
+test garden::tests::compost_removes_from_garden ... ok
+test germination::tests::germinate_name_too_long_fails ... ok
+test germination::tests::germinate_with_spec_and_lineage ... ok
+test incubation::tests::advance_fails_with_low_score ... ok
+test garden::tests::germinate_and_status ... ok
+test garden::tests::harvest_requires_fruit_level ... ok
+test germination::tests::germinate_empty_name_fails ... ok
+test germination::tests::germinate_minimal ... ok
+test garden::tests::garden_metrics_live_count ... ok
+test incubation::tests::advance_fruit_returns_already_at_max ... ok
+test incubation::tests::advance_seed_to_sprout ... ok
+test incubation::tests::compost_chamber_entity ... ok
+test incubation::tests::raise_and_lower_sovereignty ... ok
+test incubation::tests::sovereignty_score_clamped ... ok
+test integration_tests::advance_blocked_by_low_score ... ok
+test integration_tests::compost_at_seed_level ... ok
+test integration_tests::double_compost_is_error ... ok
+test integration_tests::full_lifecycle_happy_path ... ok
+test integration_tests::garden_metrics_accuracy ... ok
+test integration_tests::raise_sovereignty_then_advance ... ok
+test integration_tests::status_unknown_id_returns_none ... ok
+test metrics::tests::composted_entities_not_counted_in_live ... ok
+test metrics::tests::empty_garden_is_critical ... ok
+test metrics::tests::harvestable_count ... ok
+test metrics::tests::high_score_sapling_is_sovereign ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\soul_garden-6d3dd9eba138beda.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\sovereign_escrow-431093f504a10d92.exe)
+
+running 37 tests
+test krypt_store::tests::ledger_key_format ... ok
+test settlement::tests::post_payoff_split_97_3 ... ok
+test settlement::tests::ledger_entry_appended_and_sealed ... ok
+test settlement::tests::multiple_settlements_reduce_debt_correctly ... ok
+test settlement::tests::progress_pct_tracks_payment ... ok
+test settlement::tests::paydown_capped_at_debt_excess_to_user ... ok
+test settlement::tests::saturating_prevents_underflow ... ok
+test settlement::tests::split_67_30_3_on_standard_settlement ... ok
+test volatility::tests::assess_returns_stable_above_threshold ... ok
+test settlement::tests::triggers_perpetual_seal_when_debt_cleared ... ok
+test volatility::tests::backstop_fires_below_threshold ... ok
+test volatility::tests::backstop_clear_at_or_above_threshold ... ok
+test settlement::tests::vvv_currency_preserved_in_result ... ok
+test settlement::tests::zero_value_returns_error ... ok
+test volatility::tests::assess_returns_fiat_backstop_below_threshold ... ok
+test volatility::tests::diem_mint_remainder_discarded ... ok
+test volatility::tests::diem_mint_10_to_1_rate ... ok
+test volatility::tests::diem_mint_zero_vvv ... ok
+test wrapper::tests::progress_bar_is_correct_width ... ok
+test wrapper::tests::dashboard_reflects_ledger ... ok
+test krypt_store::tests::load_missing_ledger_returns_none ... ok
+test wrapper::tests::summary_line_contains_key_fields ... ok
+test krypt_store::tests::list_participants_after_saves ... ok
+test krypt_store::tests::load_or_create_initializes_new ... ok
+test wrapper::tests::dashboard_returns_none_for_unknown ... ok
+test wrapper::tests::authenticate_returns_sha3_token ... ok
+test wrapper::tests::settle_emits_perpetual_seal_event ... ok
+test krypt_store::tests::perpetual_seal_persists ... ok
+test krypt_store::tests::vault_opens_in_memory ... ok
+test krypt_store::tests::stored_bytes_are_encrypted ... ok
+test wrapper::tests::authenticate_rejects_empty_participant ... ok
+test krypt_store::tests::delete_removes_ledger ... ok
+test wrapper::tests::authenticate_rejects_zero_value ... ok
+test wrapper::tests::list_participants_grows ... ok
+test krypt_store::tests::save_and_load_roundtrip ... ok
+test krypt_store::tests::settle_commits_to_vault ... ok
+test wrapper::tests::settle_returns_committed_event ... ok
+
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+     Running unittests src\lib.rs (C:\autarch-target\debug\deps\vanguard-2aab168934202668.exe)
+
+running 58 tests
+test field::scout::tests::sovereign_pattern_detected ... ok
+test field::recon::tests::cloud_dep_is_critical ... ok
+test field::recon::tests::telemetry_is_violation ... ok
+test field::recon::tests::clean_workspace_passes ... ok
+test field::scout::tests::anti_pattern_detected ... ok
+test core::tests::spawn_with_kernel_ready_succeeds ... ok
+test core::tests::heartbeat_tick_increments ... ok
+test core::tests::spawn_with_kernel_not_ready_fails ... ok
+test core::tests::state_transitions_happy_path ... ok
+test core::tests::runtime_table_spawn_halt_live_count ... ok
+test field::vector::tests::unknown_intent_gets_default ... ok
+test identity::tests::agent_id_is_unique ... ok
+test identity::tests::personhood_bind_wrong_purpose_rejected ... ok
+test identity::tests::personhood_bind_execute_token_succeeds ... ok
+test field::vector::tests::validate_vector_has_crucible ... ok
+test field::vector::tests::full_build_vector_has_five_steps ... ok
+test identity::tests::seal_is_64_hex_chars ... ok
+test intelligence::lens::tests::focuses_krypt_intent ... ok
+test identity::tests::tampered_seal_fails_verification ... ok
+test intelligence::cipher::tests::bsm_marker_is_present ... ok
+test intelligence::cipher::tests::encrypt_decrypt_roundtrip ... ok
+test intelligence::cipher::tests::wrong_key_produces_garbage ... ok
+test intelligence::lens::tests::key_terms_max_five ... ok
+test intelligence::lens::tests::multi_module_detected ... ok
+test intelligence::nexus::tests::routes_forge_intent ... ok
+test intelligence::nexus::tests::candidates_deduplicated ... ok
+test intelligence::lens::tests::noise_removed ... ok
+test intelligence::nexus::tests::routes_terminus_requires_confirm ... ok
+test intelligence::oracle::tests::falls_back_to_thread_on_unknown_intent ... ok
+test intelligence::oracle::tests::predicts_arbiter_for_diem_intent ... ok
+test intelligence::oracle::tests::confidence_never_exceeds_100 ... ok
+test intelligence::nexus::tests::unmatched_routes_to_oracle ... ok
+test intelligence::oracle::tests::predicts_crucible_for_validation_intent ... ok
+test intelligence::oracle::tests::predicts_forge_for_escrow_intent ... ok
+test intelligence::oracle::tests::predicts_forge_for_fabricate_intent ... ok
+test intelligence::oracle::tests::predicts_thread_for_sdbp_intent ... ok
+test intelligence::prism::tests::action_facets_extracted ... ok
+test intelligence::prism::tests::detects_sovereignty_markers ... ok
+test intelligence::prism::tests::detects_storage_domain ... ok
+test intent::tests::resolver_empty_intent_errors ... ok
+test intent::tests::resolver_extracts_hash_tags ... ok
+test intent::tests::resolver_produces_valid_vector ... ok
+test intent::tests::resolver_scores_critical_intent ... ok
+test intent::tests::intent_queue_priority_order ... ok
+test intelligence::prism::tests::medium_intent_high_clarity ... ok
+test intelligence::prism::tests::short_intent_low_clarity ... ok
+test intent::tests::intent_vector_carries_trace_id ... ok
+test intent::tests::resolver_scores_low_intent ... ok
+test field::signal::tests::payload_contains_settlement_id ... ok
+test field::signal::tests::signal_emitted_on_escrow_namespace ... ok
+test field::signal::tests::broker_emits_settlement_signal ... ok
+test field::signal::tests::outcome_participant_matches_request ... ok
+test field::signal::tests::broker_emits_perpetual_seal_signal ... ok
+test field::signal::tests::auth_token_is_sha3_hex ... ok
+test field::signal::tests::broker_rejects_zero_value ... ok
+test field::signal::tests::two_settlements_accumulate ... ok
+test field::signal::tests::bus_status_tracks_emissions ... ok
+test field::signal::tests::split_parts_sum_to_incoming_and_treasury_is_correct ... ok
+
+test result: ok. 58 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.89s
+
+     Running unittests src\main.rs (C:\autarch-target\debug\deps\vanguard-ecc40000841f8b19.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\truth_of_code.rs (C:\autarch-target\debug\deps\truth_of_code-58a0464b8748b534.exe)
+
+running 9 tests
+test audit_sdbp_commitment_mismatch_rejected ... ok
+test audit_sdbp_matrix_concurrent_auction ... ok
+test audit_ml_dsa_65_post_quantum_signing ... ok
+test audit_vanguard_identity_seal_constant_time ... ok
+test audit_rogue_process_rejection ... ok
+test audit_fm2_gate_passes_with_kernel_ready ... ok
+test audit_ml_dsa_65_wrong_identity_is_rejected ... ok
+test audit_orange_alert_partial_mesh ... ok
+test audit_orange_alert_agent_wipe ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+   Doc-tests accordion_be
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests adhdai
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests autarch_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests autarch_ide
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests constitution
+
+running 1 test
+test constitution\src\lib.rs - enforce (line 23) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+
+   Doc-tests crucible
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests forge_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests genesis_lib
+
+running 1 test
+test genesis\src\sealer.rs - sealer::GenesisSealer (line 82) - compile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+   Doc-tests highway
+
+running 1 test
+test highway\src\lib.rs - Highway (line 67) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.24s
+
+   Doc-tests krypt_db
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests monitor_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ramgenie
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests s_shell
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests scos_kernel
+
+running 2 tests
+test scos-kernel\src\axioms.rs - axioms::AxiomChecker (line 164) - compile ... ok
+test scos-kernel\src\kernel.rs - kernel::SovereignKernel (line 152) - compile ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+   Doc-tests sdbp
+
+running 1 test
+test sdbp\src\lib.rs - _CompileTimeFeatureCheck (line 70) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+   Doc-tests soul_garden
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sovereign_escrow
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests vanguard
+warning: unnecessary parentheses around index expression
+   --> vanguard\src\intelligence\cipher.rs:170:31
+    |
+170 |         out.push(BASE64_CHARS[(b0 >> 2)] as char);
+    |                               ^       ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+170 -         out.push(BASE64_CHARS[(b0 >> 2)] as char);
+170 +         out.push(BASE64_CHARS[b0 >> 2] as char);
+    |
+
+warning: 1 warning emitted
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

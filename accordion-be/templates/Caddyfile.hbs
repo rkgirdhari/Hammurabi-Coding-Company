@@ -1,0 +1,23 @@
+# AUTARCH Sovereign — Caddyfile
+# BSM-CODE: accordion.deploy.caddy()
+# Auto-HTTPS for {{project_name}}
+
+{{domain}} {
+    reverse_proxy localhost:{{port}}
+
+    encode gzip
+
+    header {
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        X-Frame-Options             "DENY"
+        X-Content-Type-Options      "nosniff"
+        Referrer-Policy             "no-referrer"
+        Permissions-Policy          "geolocation=(), microphone=(), camera=()"
+        -Server
+        -X-Powered-By
+    }
+
+    log {
+        output discard
+    }
+}

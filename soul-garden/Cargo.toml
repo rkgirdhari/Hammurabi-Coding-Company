@@ -1,0 +1,38 @@
+[package]
+name = "soul-garden"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS — Soul-Garden Protocol: Entity Incubation (R5) (BSM-C v7.0.0)"
+authors = ["R.K. Girdhari <hcc@hammurabicodingcompany.com>"]
+
+[[bin]]
+name = "soul-garden"
+path = "src/main.rs"
+
+[lib]
+name = "soul_garden"
+path = "src/lib.rs"
+
+[features]
+default = ["zero-trace", "no-telemetry"]
+zero-trace = []
+no-telemetry = []
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+zeroize = { version = "1.8", features = ["derive"] }
+constitution = { path = "../constitution" }
+
+[dev-dependencies]
+tokio = { workspace = true }
+

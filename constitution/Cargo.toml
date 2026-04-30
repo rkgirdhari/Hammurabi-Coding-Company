@@ -1,0 +1,31 @@
+[package]
+name = "constitution"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS — Articles I-IX Sovereignty Constitution + Secret Loader (BSM-C v7.0.0)"
+authors = ["R.K. Girdhari, Hammurabi Coding Company <hcc@hammurabicodingcompany.com>"]
+# Step 1 — Workspace + Signed Constitution
+
+[lib]
+name = "constitution"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+keyring = { workspace = true }
+zeroize = "1.7"
+
+[features]
+default = ["zero-trace", "no-telemetry"]
+zero-trace = []
+no-telemetry = []
+hardware-keys = []
+
+[dev-dependencies]
+criterion = { workspace = true }
+

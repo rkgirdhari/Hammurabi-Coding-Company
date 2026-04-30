@@ -1,0 +1,6 @@
+FROM rust:slim
+RUN apt-get update && apt-get install -y pkg-config libssl-dev libsqlite3-dev bash && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+COPY . .
+RUN chmod +x scripts/all_systems_diag.sh
+CMD ["bash", "scripts/all_systems_diag.sh"]

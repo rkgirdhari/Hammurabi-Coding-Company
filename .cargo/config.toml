@@ -1,0 +1,9 @@
+# AUTARCH Sovereign — Cargo Workspace Configuration
+# BSM-C v7.0.0 — Linker Configuration
+#
+# Uses Rust's bundled LLD linker (lld-link) as a drop-in replacement for
+# MSVC link.exe. Requires: rustup component add llvm-tools-preview
+# LLD is fully MSVC-compatible and produces identical ABI-conformant binaries.
+
+[target.x86_64-pc-windows-msvc]
+linker = "lld-link"

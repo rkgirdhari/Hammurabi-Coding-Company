@@ -1,0 +1,125 @@
+[workspace]
+resolver = "2"
+members = [
+    "autarch-core",
+    "accordion-be",
+    "krypt-db",
+    "adhdai",
+    "crucible",
+    "genesis",
+    "monitor",
+    "constitution",
+    "ramgenie",
+    "forge",
+    "autarch-ide",
+    "soul-garden",
+    "sdbp",
+    "highway",
+    "vanguard",
+    "scos-kernel",
+    "s-shell",
+    "sovereign-escrow",
+    "eduba-library",
+    "origami-fe/src-tauri",  # egui/eframe GUI — native binary + WASM target
+]
+
+# hammurabi-boot requires nightly Rust with -Zbuild-std=core,alloc --panic=abort
+# It is Phase γ (incomplete bootloader). Excluded from default workspace for now.
+# To build: cargo +nightly -Zbuild-std=core,alloc build -p hammurabi-boot --panic=abort
+
+[workspace.metadata.autarch]
+sovereignty-level = "maximum"
+zero-trace = true
+no-telemetry = true
+
+[workspace.dependencies]
+# Core async runtime
+axum = "0.7"
+tokio = { version = "1.38", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+# Database
+sqlx = { version = "0.8.1", features = ["runtime-tokio", "sqlite", "macros"] }
+# Note: mysql/postgres features intentionally excluded — AUTARCH uses SQLite only.
+# Excluding them eliminates the transitive rsa 0.9.x dependency (RUSTSEC-2023-0071).
+rusqlite = "0.32"
+
+# Cryptography
+aes-gcm = "0.10"
+argon2 = "0.5"
+rand = "0.8"
+
+# GUI — egui/eframe (native + WASM). BSM-C v7.0.0: Tauri permanently purged.
+# origami-fe links egui/eframe directly — no workspace re-export needed.
+
+# CLI / Validation
+clap = { version = "4.5", features = ["derive", "env"] }
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Async utilities
+futures = "0.3"
+async-trait = "0.1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# HTTP client (Venice AI, Accordion-BE)
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# OS Secret Store (keyring-rs)
+keyring = "2.3"
+
+# PGP Signing — REMOVED (Article IX.3: ML-DSA-65 + SHA-3-256 is the sole signing standard; PGP permanently prohibited)
+
+# Merkle tree
+rs_merkle = "1.4"
+
+# JWT
+jsonwebtoken = "9"
+
+# UUID generation
+uuid = { version = "1.10", features = ["v4", "serde"] }
+
+# Timestamps
+chrono = { version = "0.4", features = ["serde"] }
+
+# Template engine (Dockerfile/Caddyfile generation)
+handlebars = "5"
+
+# Fast hashing — REMOVED (blake3 purged: BSM-C v7.0.0 mandates SHA-3-256 / NIST FIPS 202)
+
+# SHA-2 — REMOVED (replaced by SHA-3; sha2 purged from all sovereign crates)
+
+# SHA-3 / Keccak (BSM-C v7.0.0 genesis boot hash — NIST FIPS 202)
+sha3 = "0.10"
+
+# Post-quantum key encapsulation: ML-KEM-768 (NIST FIPS 203 / Kyber)
+# getrandom feature enables generate_keypair() and encapsulate() without explicit RNG
+ml-kem = { version = "0.3.0-rc.2", features = ["getrandom"] }
+
+# Post-quantum signatures: ML-DSA-65 (NIST FIPS 204 / Dilithium)
+ml-dsa = "0.1.0-rc.8"
+
+# Ed25519 classical signing (used alongside ML-DSA-65 in SovereignIdentity dual-sign)
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+
+# Signature traits (shared between Ed25519 and ML-DSA)
+signature = "2.2"
+
+# Testing
+criterion = "0.5"
+eduba-library = { path = "eduba-library" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true

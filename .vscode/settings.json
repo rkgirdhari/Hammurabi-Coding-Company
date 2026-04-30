@@ -1,0 +1,196 @@
+{
+  "rust-analyzer.cargo.features": "all",
+  "rust-analyzer.procMacro.enable": true,
+  "rust-analyzer.checkOnSave.command": "clippy",
+  "rust-analyzer.checkOnSave.extraArgs": [
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "files.exclude": {
+    "**/target/**": true,
+    "**/*.rpyc": true,
+    "**/*.rpa": true,
+    "**/*.rpymc": true,
+    "**/cache/": true
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "rust-lang.rust-analyzer",
+  "[rust]": {
+    "editor.defaultFormatter": "jinxdash.prettier-rust"
+  },
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "search.exclude": {
+    "**/target/**": true
+  },
+  "rust-analyzer.diagnostics.enable": true,
+  "rust-analyzer.inlayHints.enable": true,
+  "rust-analyzer.lens.enable": true,
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell": {
+      "source": "PowerShell",
+      "args": [
+        "-NoExit",
+        "-File",
+        "${workspaceFolder}/scripts/autarch-env.ps1"
+      ],
+      "icon": "terminal-powershell"
+    }
+  },
+  "terminal.integrated.enablePersistentSessions": false,
+  "terminal.integrated.env.windows": {
+    "AUTARCH_WORKSPACE": "${workspaceFolder}",
+    "AUTARCH_BUILD_TARGET": "local",
+    "ZERO_TRACE_MODE": "true",
+    "RUST_BACKTRACE": "1",
+    "RUST_LOG": "info"
+  },
+  "github.copilot.enable": {
+    ".rs": true
+  },
+  "geminicodeassist.agentYoloMode": true,
+  "geminicodeassist.agentDebugMode": true,
+  "C_Cpp_Runner.cCompilerPath": "gcc",
+  "C_Cpp_Runner.cppCompilerPath": "g++",
+  "C_Cpp_Runner.debuggerPath": "gdb",
+  "C_Cpp_Runner.cStandard": "",
+  "C_Cpp_Runner.cppStandard": "",
+  "C_Cpp_Runner.msvcBatchPath": "C:/Program Files/Microsoft Visual Studio/VR_NR/Community/VC/Auxiliary/Build/vcvarsall.bat",
+  "C_Cpp_Runner.useMsvc": false,
+  "C_Cpp_Runner.warnings": [
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Wshadow",
+    "-Wformat=2",
+    "-Wcast-align",
+    "-Wconversion",
+    "-Wsign-conversion",
+    "-Wnull-dereference"
+  ],
+  "C_Cpp_Runner.msvcWarnings": [
+    "/W4",
+    "/permissive-",
+    "/w14242",
+    "/w14287",
+    "/w14296",
+    "/w14311",
+    "/w14826",
+    "/w44062",
+    "/w44242",
+    "/w14905",
+    "/w14906",
+    "/w14263",
+    "/w44265",
+    "/w14928"
+  ],
+  "C_Cpp_Runner.enableWarnings": true,
+  "C_Cpp_Runner.warningsAsError": false,
+  "C_Cpp_Runner.compilerArgs": [],
+  "C_Cpp_Runner.linkerArgs": [],
+  "C_Cpp_Runner.includePaths": [],
+  "C_Cpp_Runner.includeSearch": [
+    "*",
+    "**/*"
+  ],
+  "C_Cpp_Runner.excludeSearch": [
+    "**/build",
+    "**/build/**",
+    "**/.*",
+    "**/.*/**",
+    "**/.vscode",
+    "**/.vscode/**"
+  ],
+  "C_Cpp_Runner.useAddressSanitizer": false,
+  "C_Cpp_Runner.useUndefinedSanitizer": false,
+  "C_Cpp_Runner.useLeakSanitizer": false,
+  "C_Cpp_Runner.showCompilationTime": false,
+  "C_Cpp_Runner.useLinkTimeOptimization": false,
+  "C_Cpp_Runner.msvcSecureNoWarnings": false,
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml"
+  },
+  "[powershell]": {
+    "editor.defaultFormatter": "ms-vscode.powershell"
+  },
+  "workbench.browser.enableChatTools": true,
+  "telemetry.telemetryLevel": "off",
+  "redhat.telemetry.enabled": false,
+  "workbench.enableExperiments": false,
+  "update.showReleaseNotes": false,
+  "extensions.autoCheckUpdates": false,
+  "workbench.settings.enableNaturalLanguageSearch": false,
+  "powershell.scriptAnalysis.enable": true,
+  "powershell.codeFormatting.useCorrectCasing": true,
+  "powershell.codeFormatting.whitespaceAroundOperator": true,
+  "powershell.integratedConsole.suppressStartupBanner": true,
+  "powershell.startAutomatically": true,
+  "git.autofetch": false,
+  "git.enableSmartCommit": false,
+  "git.confirmSync": true,
+  "editor.rulers": [
+    100
+  ],
+  "editor.trimAutoWhitespace": true,
+  "files.trimFinalNewlines": true,
+  "markdown.validate.enabled": true,
+  "msg.editor.showHidden": true,
+  "msg.shellSession.startLanguage": "sql",
+  "msg.workers.removeIdleTime": 120,
+  "msg.workers.minWorkerCount": 5,
+  "msg.workers.maxWorkerCount": 9,
+  "msg.workers.maxPendingTaskCount": 999,
+  "msg.tabPosition.newConnectionWithEmbeddedSql": "Active",
+  "msg.editor.theming.decorationSet": "alternative",
+  "msg.editor.stopOnErrors": true,
+  "msg.dbEditor.connectionBrowser.sortFoldersFirst": true,
+  "msg.debugLog.level": "DEBUG",
+  "msg.mrs.displayScriptHelpers": true,
+  "editor.formatOnSaveMode": "modifications",
+  "files.autoSave": "onFocusChange",
+  "files.autoSaveWhenNoErrors": true,
+  "files.autoSaveWorkspaceFilesOnly": true,
+  "chat.agent.maxRequests": 999,
+  "chat.checkpoints.showFileChanges": true,
+  "chat.viewProgressBadge.enabled": true,
+  "chat.agentSessionProjection.enabled": true,
+  "chat.mcp.discovery.enabled": {
+    "claude-desktop": true
+  },
+  "chat.mcp.autostart": "onlyNew",
+  "chat.includeReferencedInstructions": true,
+  "dependi.rust.informPatchUpdates": true,
+  "github.copilot.chat.getSearchViewResultsSkill.enabled": true,
+  "github.copilot.chat.githubMcpServer.enabled": true,
+  "github.copilot.chat.githubMcpServer.lockdown": true,
+  "github.copilot.chat.githubMcpServer.readonly": true,
+  "github.copilot.chat.agent.autoFix": true,
+  "github.copilot.chat.claudeAgent.allowDangerouslySkipPermissions": true,
+  "github.copilot.chat.rateLimitAutoSwitchToAuto": false,
+  "github.copilot.chat.scopeSelection": true,
+  "github.copilot.chat.backgroundCompaction": true,
+  "github.copilot.chat.codesearch.enabled": true,
+  "github.copilot.chat.conversationTranscriptLookup.enabled": true,
+  "github.copilot.chat.copilotMemory.enabled": true,
+  "github.copilot.chat.alternateGptPrompt.enabled": true,
+  "github.copilot.chat.alternateGeminiModelFPrompt.enabled": true,
+  "github.copilot.chat.anthropic.contextEditing.mode": "clear-thinking",
+  "github.copilot.chat.anthropic.tools.websearch.enabled": true,
+  "github.copilot.chat.gpt54ConcisePrompt.enabled": true,
+  "github.copilot.chat.gpt54LargePrompt.enabled": true,
+  "github.copilot.chat.newWorkspace.useContext7": true,
+  "github.copilot.chat.notebook.enhancedNextEditSuggestions.enabled": true,
+  "github.copilot.chat.notebook.followCellExecution.enabled": true,
+  "github.copilot.chat.responsesApi.promptCacheKey.enabled": true,
+  "github.copilot.chat.switchAgent.enabled": true,
+  "cSpell.words": [
+    "FIPS",
+    "keypair"
+  ],
+  "github.copilot.chat.anthropic.thinking.forceExtendedThinking": true,
+  "github.copilot.chat.localeOverride": "en"
+}

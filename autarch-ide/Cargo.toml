@@ -1,0 +1,51 @@
+[package]
+name = "autarch-ide"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS - Sovereign BSM-C IDE (L0->L4 Pipeline Orchestrator) (BSM-C v7.0.0)"
+authors = ["R.K. Girdhari, Hammurabi Coding Company <hcc@hammurabicodingcompany.com>"]
+# BSM-C v7.0.0 E2E IDE — Article IX Genesis Protocol
+# "The IDE that builds itself, to build everything else."
+
+[[bin]]
+name = "autarch-ide"
+path = "src/main.rs"
+
+[lib]
+name = "autarch_ide"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true }
+autarch-core = { path = "../autarch-core" }
+ramgenie = { path = "../ramgenie" }
+forge = { path = "../forge" }
+crucible = { path = "../crucible" }
+genesis_lib = { path = "../genesis", package = "genesis" }
+constitution = { path = "../constitution" }
+krypt-db = { path = "../krypt-db" }
+rand = { workspace = true }
+hex = "0.4"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+ed25519-dalek = { workspace = true }
+ratatui = { version = "0.27", optional = true }
+crossterm = { version = "0.27", optional = true }
+
+[features]
+default = ["zero-trace", "no-telemetry", "tui"]
+zero-trace = []
+no-telemetry = []
+hardware-keys = []
+tui = ["ratatui", "crossterm"]
+
+[dev-dependencies]
+criterion = { workspace = true }
+

@@ -1,0 +1,39 @@
+[package]
+name = "sdbp"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS — Sovereign Data Brokerage Protocol (SDBP)"
+authors = ["R.K. Girdhari <hcc@hammurabicodingcompany.com>"]
+
+[[bin]]
+name = "sdbp"
+path = "src/main.rs"
+
+[lib]
+name = "sdbp"
+path = "src/lib.rs"
+
+[features]
+default = ["zero-trace", "no-telemetry"]
+zero-trace = []
+no-telemetry = []
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+clap = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+sha3 = { workspace = true }
+hex = "0.4"
+aes-gcm = "0.10"
+scos_kernel = { path = "../scos-kernel", package = "scos-kernel" }
+genesis_lib = { path = "../genesis", package = "genesis" }
+autarch-core = { path = "../autarch-core" }
+rand = { workspace = true }

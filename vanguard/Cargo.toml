@@ -1,0 +1,52 @@
+[package]
+name = "vanguard"
+version = "7.0.0"
+edition = "2021"
+description = "AUTARCH OS — The Thirty Vanguard Agents (BSM-C v7.0.0)"
+authors = ["R.K. Girdhari, Hammurabi Coding Company <hcc@hammurabicodingcompany.com>"]
+
+[[bin]]
+name = "vanguard"
+path = "src/main.rs"
+
+[lib]
+name = "vanguard"
+path = "src/lib.rs"
+
+[features]
+default = ["zero-trace", "no-telemetry"]
+zero-trace = []
+no-telemetry = []
+hardware-keys = []
+
+[dependencies]
+constitution  = { path = "../constitution" }
+autarch-core  = { path = "../autarch-core" }
+forge_lib     = { path = "../forge", package = "forge" }
+genesis_lib   = { path = "../genesis", package = "genesis" }
+scos_kernel   = { path = "../scos-kernel", package = "scos-kernel" }
+sovereign-escrow = { path = "../sovereign-escrow" }
+krypt-db = { path = "../krypt-db" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio = { workspace = true }
+clap = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+reqwest = { workspace = true }
+sha3 = { workspace = true }
+aes-gcm = { workspace = true }
+ed25519-dalek = { workspace = true }
+hex = "0.4"
+
+[dev-dependencies]
+sdbp             = { path = "../sdbp" }
+scos_kernel      = { path = "../scos-kernel", package = "scos-kernel" }
+sovereign-escrow = { path = "../sovereign-escrow" }
+uuid             = { workspace = true }
+tokio            = { workspace = true }

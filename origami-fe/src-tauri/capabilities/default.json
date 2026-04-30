@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "identifier": "default",
+  "description": "AUTARCH OS default capabilities — sovereign, Zero-Trace, local-first",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-title",
+
+    "fs:allow-read-text-file",
+    "fs:allow-write-text-file",
+    "fs:allow-read-dir",
+    "fs:allow-mkdir",
+    "fs:scope-app-recursive",
+
+    "shell:allow-spawn",
+    "shell:allow-kill"
+  ],
+
+  "_comment_network": "Network access intentionally omitted — Article VI (Interface Sovereignty)",
+  "_comment_clipboard": "Clipboard access intentionally omitted — Zero-Trace (Article II)",
+  "_comment_http": "No http plugin — all external requests go through accordion-be server-side"
+}

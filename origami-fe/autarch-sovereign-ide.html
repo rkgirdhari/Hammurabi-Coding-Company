@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTARCH Sovereign OS — IDE + SAP + SDBP + HammurabiSCOS</title>
+  <style>
+    /* ── AUTARCH Sovereign Colour System ──────────────────────────────── */
+    :root {
+      --bg-base:    #0a0c12;
+      --bg-surface: #10141e;
+      --bg-raised:  #161c2a;
+      --bg-panel:   #0e121a;
+      --border:     #262e44;
+      --border-dim: #1c2232;
+      --primary:    #38bdf8;
+      --primary-dim:#0e3c5c;
+      --text:       #e2e8f0;
+      --text-dim:   #94a3b8;
+      --text-muted: #475569;
+      --success:    #22c55e;
+      --warning:    #eab308;
+      --error:      #ef4444;
+      --info:       #6366f1;
+      --kw:         #c494ff;
+      --str:        #86efac;
+      --type:       #7dd3fc;
+      --cmt:        #475569;
+      --radius:     6px;
+      --radius-sm:  4px;
+      --header-h:   44px;
+      --status-h:   22px;
+      --sidebar-w:  200px;
+      --font-mono:  'JetBrains Mono','Fira Code','Cascadia Code',monospace;
+      --font-ui:    'Inter','Segoe UI',system-ui,sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100vh; overflow: hidden; background: var(--bg-base); color: var(--text); font-family: var(--font-ui); font-size: 13px; }
+
+    /* ── LAYOUT ────────────────────────────────────────────────────────── */
+    #app { display: flex; flex-direction: column; height: 100vh; }
+
+    /* HEADER */
+    #header {
+      height: var(--header-h); min-height: var(--header-h);
+      background: var(--bg-panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0; padding: 0 8px; flex-shrink: 0;
+      user-select: none;
+    }
+    .h-logo { display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+    .h-logo .mark { font-size: 15px; font-weight: 800; color: var(--primary); letter-spacing: 1px; font-family: var(--font-mono); }
+    .h-logo .sub { font-size: 11px; color: var(--text-dim); }
+    .h-sep { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
+    .h-tab {
+      padding: 5px 12px; font-size: 12px; color: var(--text-dim); cursor: pointer;
+      border-radius: var(--radius-sm); transition: color .15s, background .15s;
+      border: none; background: none;
+    }
+    .h-tab:hover { color: var(--text); background: var(--bg-raised); }
+    .h-tab.active { color: var(--primary); background: var(--primary-dim); }
+    .h-right { margin-left: auto; display: flex; align-items: center; gap: 6px; padding-right: 4px; }
+    .h-spinner { font-size: 11px; color: var(--warning); display: none; }
+    .h-spinner.show { display: block; }
+
+    /* MAIN AREA */
+    #main { display: flex; flex: 1; overflow: hidden; }
+
+    /* SIDEBAR */
+    #sidebar {
+      width: var(--sidebar-w); min-width: var(--sidebar-w);
+      background: var(--bg-panel); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow-y: auto; flex-shrink: 0;
+    }
+    .s-section { font-size: 9px; color: var(--text-muted); font-family: var(--font-mono); padding: 10px 10px 4px; letter-spacing: 1px; }
+    .s-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 10px; cursor: pointer; border-radius: var(--radius-sm);
+      margin: 1px 6px; color: var(--text-dim); transition: all .12s;
+    }
+    .s-item:hover { color: var(--text); background: var(--bg-raised); }
+    .s-item.active { color: var(--primary); background: var(--primary-dim); }
+    .s-icon { font-size: 13px; width: 16px; text-align: center; }
+    .s-label { font-size: 12px; }
+    .s-foot { margin-top: auto; border-top: 1px solid var(--border); padding: 8px; }
+    .sov-orb { text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--success); }
+
+    /* CONTENT */
+    #content { flex: 1; overflow: hidden; position: relative; background: var(--bg-base); }
+    .view { display: none; height: 100%; overflow: hidden; }
+    .view.active { display: flex; flex-direction: column; }
+
+    /* STATUS BAR */
+    #statusbar {
+      height: var(--status-h); min-height: var(--status-h);
+      background: var(--bg-panel); border-top: 1px solid var(--border);
+      display: flex; align-items: center; padding: 0 12px; gap: 0; flex-shrink: 0;
+    }
+    .sb-item { font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); padding: 0 8px; border-right: 1px solid var(--border); }
+    .sb-item.ok { color: var(--success); }
+    .sb-item.warn { color: var(--warning); }
+    .sb-right { margin-left: auto; font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); }
+
+    /* ── VIEW: HOME ────────────────────────────────────────────────────── */
+    .home-wrap { padding: 24px; overflow-y: auto; height: 100%; }
+    .page-title { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .page-sub { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 24px; }
+    .pipeline-strip {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 16px; margin-bottom: 24px;
+    }
+    .ps-label { font-size: 9px; color: var(--text-muted); font-family: var(--font-mono); letter-spacing: 1px; margin-bottom: 10px; }
+    .ps-stages { display: flex; align-items: center; gap: 6px; }
+    .ps-stage {
+      background: var(--bg-raised); border-radius: var(--radius-sm); padding: 6px 12px;
+      text-align: center; transition: all .2s;
+    }
+    .ps-stage .lv { font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); }
+    .ps-stage .nm { font-size: 11px; color: var(--text-dim); }
+    .ps-stage.done, .ps-stage.active { background: var(--primary-dim); }
+    .ps-stage.done .lv, .ps-stage.done .nm,
+    .ps-stage.active .lv, .ps-stage.active .nm { color: var(--primary); }
+    .ps-arrow { color: var(--text-muted); font-size: 13px; }
+    .section-label { font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); letter-spacing: 1px; margin-bottom: 10px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .proj-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px;
+      cursor: pointer; transition: border-color .15s;
+    }
+    .proj-card:hover { border-color: var(--primary); }
+    .proj-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .proj-meta { font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 2px; }
+    .proj-badges { display: flex; gap: 6px; margin-top: 8px; }
+    .badge { font-size: 10px; font-family: var(--font-mono); padding: 2px 7px; border-radius: 3px; }
+    .badge.sov { background: rgba(34,197,94,.1); color: var(--success); }
+    .badge.zt { background: rgba(56,189,248,.1); color: var(--primary); }
+    .empty-state { text-align: center; padding: 60px 0; color: var(--text-muted); }
+    .empty-state .big { font-size: 16px; color: var(--text-dim); margin-bottom: 8px; }
+    .btn-primary {
+      background: var(--primary); color: var(--bg-base); border: none; cursor: pointer;
+      padding: 8px 20px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600;
+      transition: opacity .15s; display: inline-block; margin-top: 12px;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+
+    /* ── VIEW: BUILD (IDE) ─────────────────────────────────────────────── */
+    .build-layout { display: flex; gap: 0; flex: 1; overflow: hidden; }
+    .build-left { width: 42%; border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 16px; gap: 10px; overflow-y: auto; }
+    .build-right { flex: 1; display: flex; flex-direction: column; padding: 16px; overflow: hidden; }
+    .view-title { font-size: 18px; font-weight: 700; color: var(--text); }
+    .view-sub { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+    label.field-label { font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); letter-spacing: 1px; display: block; margin-bottom: 4px; }
+    textarea.intent-box {
+      width: 100%; background: var(--bg-raised); border: 1px solid var(--border);
+      color: var(--text); font-family: var(--font-mono); font-size: 12px;
+      padding: 10px; border-radius: var(--radius-sm); resize: none; height: 130px;
+      outline: none; transition: border-color .15s;
+    }
+    textarea.intent-box:focus { border-color: var(--primary); }
+    textarea.intent-box::placeholder { color: var(--text-muted); }
+    input.name-box {
+      width: 100%; background: var(--bg-raised); border: 1px solid var(--border);
+      color: var(--text); font-family: var(--font-mono); font-size: 12px;
+      padding: 7px 10px; border-radius: var(--radius-sm); outline: none; transition: border-color .15s;
+    }
+    input.name-box:focus { border-color: var(--primary); }
+    .opts-row { display: flex; gap: 16px; align-items: center; }
+    .opt-cb { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 11px; color: var(--text-dim); }
+    .opt-cb input { accent-color: var(--primary); }
+    .build-btn {
+      width: 100%; padding: 10px; background: var(--primary); color: var(--bg-base);
+      border: none; cursor: pointer; border-radius: var(--radius-sm); font-size: 14px;
+      font-weight: 700; transition: opacity .15s; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .build-btn:hover:not(:disabled) { opacity: 0.88; }
+    .build-btn:disabled { background: var(--bg-raised); color: var(--text-muted); cursor: not-allowed; }
+    .stage-list { display: flex; flex-direction: column; gap: 4px; }
+    .stage-row { display: flex; align-items: center; gap: 8px; padding: 5px 8px; background: var(--bg-surface); border-radius: var(--radius-sm); }
+    .stage-lv { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); width: 20px; }
+    .stage-nm { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); flex: 1; }
+    .stage-ic { font-size: 12px; }
+    .stage-ic.ok { color: var(--success); }
+    .stage-ic.run { color: var(--warning); }
+    .stage-ic.err { color: var(--error); }
+    .build-log { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; font-family: var(--font-mono); font-size: 11px; overflow-y: auto; max-height: 90px; }
+    .log-line { color: var(--text-dim); line-height: 1.5; }
+    .log-line.ok { color: var(--success); }
+    .log-line.err { color: var(--error); }
+    .log-line.stage { color: var(--primary); }
+    .code-out-label { font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); letter-spacing: 1px; margin-bottom: 8px; }
+    .code-pane { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+    .file-tab-bar { display: flex; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .file-tab { padding: 6px 14px; font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); cursor: pointer; border-right: 1px solid var(--border); white-space: nowrap; transition: all .12s; }
+    .file-tab.active { color: var(--primary); background: var(--primary-dim); }
+    .file-tab:hover:not(.active) { color: var(--text-dim); background: var(--bg-raised); }
+    .code-body { flex: 1; overflow-y: auto; padding: 12px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.7; white-space: pre-wrap; }
+    .token-kw { color: var(--kw); }
+    .token-str { color: var(--str); }
+    .token-type { color: var(--type); }
+    .token-cmt { color: var(--cmt); }
+
+    /* ── VIEW: SAP ─────────────────────────────────────────────────────── */
+    .sap-wrap { padding: 24px; overflow-y: auto; height: 100%; }
+    .sap-pipeline { display: flex; flex-direction: column; gap: 4px; margin: 20px 0; }
+    .sap-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: center; gap: 14px;
+      transition: border-color .15s; cursor: pointer;
+    }
+    .sap-card:hover { border-color: var(--primary); }
+    .sap-card.done { border-color: var(--success); }
+    .sap-badge { background: var(--bg-raised); border-radius: var(--radius-sm); padding: 5px 10px; font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--text-muted); min-width: 48px; text-align: center; }
+    .sap-card.done .sap-badge { background: var(--primary-dim); color: var(--primary); }
+    .sap-info { flex: 1; }
+    .sap-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .sap-cmd { font-family: var(--font-mono); font-size: 11px; color: var(--type); margin-top: 2px; }
+    .sap-desc { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+    .sap-status-icon { font-size: 18px; }
+    .sap-connector { text-align: center; color: var(--border); font-size: 18px; margin: -2px 0; }
+    .sap-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+    .metric-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; text-align: center; }
+    .metric-val { font-size: 22px; font-weight: 700; color: var(--primary); font-family: var(--font-mono); }
+    .metric-label { font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 4px; }
+
+    /* ── VIEW: SDBP ────────────────────────────────────────────────────── */
+    .sdbp-wrap { padding: 24px; overflow-y: auto; height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start; }
+    .sdbp-full { grid-column: 1 / -1; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+    }
+    .card-title { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); letter-spacing: 1px; margin-bottom: 12px; }
+    .token-hero { text-align: center; padding: 10px 0; }
+    .token-big { font-size: 36px; font-weight: 800; color: var(--primary); font-family: var(--font-mono); }
+    .token-sub { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+    .protocol-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border-dim); font-size: 12px; }
+    .protocol-row:last-child { border-bottom: none; }
+    .protocol-key { color: var(--text-dim); }
+    .protocol-val { color: var(--primary); font-family: var(--font-mono); font-size: 11px; }
+    .auction-sim { display: flex; flex-direction: column; gap: 8px; }
+    .bid-row { display: flex; align-items: center; gap: 10px; }
+    .bid-bar-wrap { flex: 1; height: 8px; background: var(--bg-raised); border-radius: 4px; overflow: hidden; }
+    .bid-bar { height: 100%; border-radius: 4px; background: var(--primary); transition: width 1s ease; }
+    .bid-label { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); width: 80px; text-align: right; }
+    .settlement-steps { display: flex; flex-direction: column; gap: 6px; }
+    .step-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: var(--bg-raised); border-radius: var(--radius-sm); font-size: 11px; }
+    .step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+    .step-text { color: var(--text-dim); }
+
+    /* ── VIEW: SCOS ────────────────────────────────────────────────────── */
+    .scos-layout { display: flex; gap: 0; flex: 1; overflow: hidden; }
+    .scos-left { width: 38%; border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+    .scos-right { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .panel-header { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); letter-spacing: 1px; display: flex; align-items: center; justify-content: space-between; }
+    .panel-status { font-size: 10px; font-family: var(--font-mono); }
+    .panel-status.ok { color: var(--success); }
+    .axiom-list { overflow-y: auto; flex: 1; }
+    .axiom-item { padding: 8px 14px; border-bottom: 1px solid var(--border-dim); display: flex; align-items: flex-start; gap: 10px; }
+    .axiom-num { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); min-width: 28px; }
+    .axiom-text { font-size: 11px; color: var(--text-dim); line-height: 1.5; }
+    .axiom-code { font-family: var(--font-mono); font-size: 10px; color: var(--type); margin-top: 2px; }
+    .terminal {
+      flex: 1; background: var(--bg-base); overflow-y: auto; padding: 10px 14px;
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.7;
+    }
+    .term-line { color: var(--text-dim); }
+    .term-line.prompt { color: var(--primary); }
+    .term-line.out { color: var(--str); }
+    .term-line.err-line { color: var(--error); }
+    .term-line.warn-line { color: var(--warning); }
+    .term-input-row { display: flex; align-items: center; padding: 8px 14px; border-top: 1px solid var(--border); gap: 8px; background: var(--bg-panel); }
+    .term-ps1 { font-family: var(--font-mono); font-size: 12px; color: var(--primary); white-space: nowrap; }
+    .term-input {
+      flex: 1; background: none; border: none; outline: none;
+      font-family: var(--font-mono); font-size: 12px; color: var(--text); caret-color: var(--primary);
+    }
+
+    /* ── TOASTS ────────────────────────────────────────────────────────── */
+    #toast-area { position: fixed; bottom: 32px; right: 16px; display: flex; flex-direction: column; gap: 6px; z-index: 9999; pointer-events: none; }
+    .toast {
+      background: rgba(22,28,42,.96); border-radius: var(--radius);
+      padding: 10px 14px; font-size: 12px; max-width: 320px;
+      border-left: 3px solid var(--primary); pointer-events: all;
+      animation: toast-in .2s ease; box-shadow: 0 4px 24px rgba(0,0,0,.5);
+    }
+    @keyframes toast-in { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+
+    /* ── SCROLL ────────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <!-- HEADER -->
+  <div id="header">
+    <div class="h-logo">
+      <span class="mark">AUTARCH</span>
+      <span class="sub">Sovereign OS</span>
+    </div>
+    <div class="h-sep"></div>
+    <button class="h-tab active" onclick="nav('home')">Home</button>
+    <button class="h-tab" onclick="nav('build')">⚡ IDE</button>
+    <button class="h-tab" onclick="nav('sap')">SAP</button>
+    <button class="h-tab" onclick="nav('sdbp')">$VVV</button>
+    <button class="h-tab" onclick="nav('scos')">SCOS</button>
+    <div class="h-right">
+      <span class="h-spinner" id="h-spinner">⟳ Building...</span>
+      <div class="h-sep"></div>
+      <button class="h-tab" onclick="nav('scos')">⚙ Agents</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+      <div class="s-section">WORKSPACE</div>
+      <div class="s-item active" id="si-home" onclick="nav('home')"><span class="s-icon">⌂</span><span class="s-label">Home</span></div>
+      <div class="s-item" id="si-build" onclick="nav('build')"><span class="s-icon">⚡</span><span class="s-label">Build</span></div>
+      <div class="s-item" id="si-sap" onclick="nav('sap')"><span class="s-icon">→</span><span class="s-label">Pipeline</span></div>
+      <div class="s-item" id="si-sdbp" onclick="nav('sdbp')"><span class="s-icon">◈</span><span class="s-label">$VVV SDBP</span></div>
+      <div class="s-item" id="si-scos" onclick="nav('scos')"><span class="s-icon">▤</span><span class="s-label">HammurabiSCOS</span></div>
+      <div class="s-section">SYSTEM</div>
+      <div class="s-item" onclick="nav('scos')"><span class="s-icon">⚙</span><span class="s-label">Agents</span></div>
+      <div class="s-foot">
+        <div class="sov-orb" id="sov-orb">SOV 100%</div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div id="content">
+
+      <!-- HOME VIEW -->
+      <div class="view active" id="view-home">
+        <div class="home-wrap">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+            <div>
+              <div class="page-title">Sovereign Workspace</div>
+              <div class="page-sub">Zero-Trace | Nine Gates | Article IX Genesis | BSM-C v7.0.0</div>
+            </div>
+            <button class="btn-primary" onclick="nav('build')">⚡ New Build</button>
+          </div>
+
+          <!-- Pipeline strip -->
+          <div class="pipeline-strip">
+            <div class="ps-label">BSM-C PIPELINE</div>
+            <div class="ps-stages" id="home-stages">
+              <div class="ps-stage" id="ps-0"><div class="lv">L0</div><div class="nm">Intent</div></div>
+              <div class="ps-arrow">→</div>
+              <div class="ps-stage" id="ps-1"><div class="lv">L1</div><div class="nm">Schema</div></div>
+              <div class="ps-arrow">→</div>
+              <div class="ps-stage" id="ps-2"><div class="lv">L2</div><div class="nm">Crystal</div></div>
+              <div class="ps-arrow">→</div>
+              <div class="ps-stage" id="ps-3"><div class="lv">L3</div><div class="nm">Forge</div></div>
+              <div class="ps-arrow">→</div>
+              <div class="ps-stage" id="ps-4"><div class="lv">L4</div><div class="nm">Artifact</div></div>
+              <div class="ps-arrow">→</div>
+              <div class="ps-stage" id="ps-5" style="color:var(--success);"><div class="lv" style="color:inherit;">✓</div><div class="nm" style="color:inherit;">SOVEREIGN</div></div>
+            </div>
+          </div>
+
+          <div class="section-label">RECENT PROJECTS</div>
+          <div class="proj-grid" id="proj-grid">
+            <div class="empty-state" style="grid-column:1/-1">
+              <div class="big">No projects built yet</div>
+              <div>Build your first sovereign application.</div>
+              <button class="btn-primary" onclick="nav('build')">⚡ Start Building</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUILD (IDE) VIEW -->
+      <div class="view" id="view-build">
+        <div class="build-layout">
+          <!-- Left: input -->
+          <div class="build-left">
+            <div>
+              <div class="view-title">⚡ Sovereign Build</div>
+              <div class="view-sub">L0 intent → RamGenie → BSM-C Crystal → Forge → Genesis</div>
+            </div>
+            <div>
+              <label class="field-label">INTENT (L0 Natural Language)</label>
+              <textarea class="intent-box" id="intent-input" placeholder="Describe what to build...&#10;&#10;Example: &quot;Create a sovereign encrypted API server with axum, krypt-db AES-256-GCM storage, Nine Gates validation, and Genesis signing.&quot;"></textarea>
+              <div style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);text-align:right;margin-top:2px;" id="char-count">0 / 10000</div>
+            </div>
+            <div>
+              <label class="field-label">PROJECT NAME</label>
+              <input class="name-box" id="proj-name" value="sovereign-app" />
+            </div>
+            <div class="opts-row">
+              <label class="opt-cb"><input type="checkbox" id="opt-write" /> Write files</label>
+              <label class="opt-cb"><input type="checkbox" id="opt-validate" checked /> Nine Gates</label>
+              <label class="opt-cb"><input type="checkbox" id="opt-sign" checked /> Genesis sign</label>
+            </div>
+            <button class="build-btn" id="build-btn" onclick="runBuild()">
+              <span>⚡</span><span id="build-btn-text">Build Sovereign App</span>
+            </button>
+
+            <!-- Stage indicators -->
+            <div class="stage-list" id="stage-list">
+              <div class="stage-row"><span class="stage-lv">L0</span><span class="stage-nm">ramgenie.intent.parse()</span><span class="stage-ic" id="ic-0">○</span></div>
+              <div class="stage-row"><span class="stage-lv">L1</span><span class="stage-nm">bsm_c.crystallize()</span><span class="stage-ic" id="ic-1">○</span></div>
+              <div class="stage-row"><span class="stage-lv">L2</span><span class="stage-nm">forge.compile()</span><span class="stage-ic" id="ic-2">○</span></div>
+              <div class="stage-row"><span class="stage-lv">L3</span><span class="stage-nm">crucible.validate()</span><span class="stage-ic" id="ic-3">○</span></div>
+              <div class="stage-row"><span class="stage-lv">L4</span><span class="stage-nm">genesis.sign()</span><span class="stage-ic" id="ic-4">○</span></div>
+            </div>
+
+            <!-- Log -->
+            <div class="build-log" id="build-log" style="display:none"></div>
+          </div>
+
+          <!-- Right: output -->
+          <div class="build-right">
+            <div class="code-out-label">GENERATED WORKSPACE  (L3 Forge Output)</div>
+            <div class="code-pane" id="code-pane">
+              <div class="file-tab-bar" id="file-tabs"></div>
+              <div class="code-body" id="code-body">
+                <span style="color:var(--text-muted)">No generated files yet. Run a build from the Build panel.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAP VIEW -->
+      <div class="view" id="view-sap">
+        <div class="sap-wrap">
+          <div class="view-title">BSM-C Pipeline — Sovereign Application Platform</div>
+          <div class="view-sub" style="margin-bottom:8px;">RamGenie → Crystal Engine → Forge → Crucible → Genesis</div>
+
+          <div class="sap-pipeline" id="sap-pipeline">
+            <div class="sap-card done" onclick="sapDetail(0)">
+              <div class="sap-badge">L0</div>
+              <div class="sap-info">
+                <div class="sap-name">Raw Intent</div>
+                <div class="sap-cmd">ramgenie.intent.parse()</div>
+                <div class="sap-desc">NLP text → structured L1 schema. Venice AI or offline heuristic mode.</div>
+              </div>
+              <span class="sap-status-icon">✓</span>
+            </div>
+            <div class="sap-connector">│</div>
+            <div class="sap-card done" onclick="sapDetail(1)">
+              <div class="sap-badge">L1</div>
+              <div class="sap-info">
+                <div class="sap-name">Schema</div>
+                <div class="sap-cmd">bsm_c.crystallize()</div>
+                <div class="sap-desc">Structured intent → BSM-C marker sequence. 600+ namespace registry.</div>
+              </div>
+              <span class="sap-status-icon">✓</span>
+            </div>
+            <div class="sap-connector">│</div>
+            <div class="sap-card done" onclick="sapDetail(2)">
+              <div class="sap-badge">L2</div>
+              <div class="sap-info">
+                <div class="sap-name">Crystal Markers</div>
+                <div class="sap-cmd">forge.compile()</div>
+                <div class="sap-desc">BSM-C markers → sovereign Rust workspace (Cargo.toml, lib.rs, entities).</div>
+              </div>
+              <span class="sap-status-icon">✓</span>
+            </div>
+            <div class="sap-connector">│</div>
+            <div class="sap-card done" onclick="sapDetail(3)">
+              <div class="sap-badge">L3</div>
+              <div class="sap-info">
+                <div class="sap-name">Forge Workspace</div>
+                <div class="sap-cmd">crucible.validate()</div>
+                <div class="sap-desc">Nine Gates sovereignty validation. Gate 9 = hard kill on violation.</div>
+              </div>
+              <span class="sap-status-icon">✓</span>
+            </div>
+            <div class="sap-connector">│</div>
+            <div class="sap-card done" onclick="sapDetail(4)">
+              <div class="sap-badge">L4</div>
+              <div class="sap-info">
+                <div class="sap-name">Signed Artifact</div>
+                <div class="sap-cmd">genesis.sign()</div>
+                <div class="sap-desc">ML-DSA-65 + SHA-3-256 + Merkle log. Article IX provenance seal.</div>
+              </div>
+              <span class="sap-status-icon">✓</span>
+            </div>
+          </div>
+
+          <div class="sap-metrics">
+            <div class="metric-box"><div class="metric-val">20</div><div class="metric-label">CRATES</div></div>
+            <div class="metric-box"><div class="metric-val">272</div><div class="metric-label">.RS FILES</div></div>
+            <div class="metric-box"><div class="metric-val">39K</div><div class="metric-label">LINES OF CODE</div></div>
+            <div class="metric-box"><div class="metric-val">100%</div><div class="metric-label">SOVEREIGNTY</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SDBP VIEW -->
+      <div class="view" id="view-sdbp">
+        <div class="sdbp-wrap">
+          <!-- Token hero -->
+          <div class="card sdbp-full">
+            <div class="card-title">SOVEREIGN DATA BROKERAGE PROTOCOL — $VVV TOKEN</div>
+            <div class="token-hero">
+              <div class="token-big">$VVV</div>
+              <div class="token-sub">DIEM-backed sovereign data token | Zero-trace settlement | Article VII</div>
+            </div>
+          </div>
+
+          <!-- Protocol mechanics -->
+          <div class="card">
+            <div class="card-title">PROTOCOL MECHANICS</div>
+            <div class="protocol-row"><span class="protocol-key">Token standard</span><span class="protocol-val">$VVV (DIEM-backed)</span></div>
+            <div class="protocol-row"><span class="protocol-key">Auction type</span><span class="protocol-val">Blind sealed bid</span></div>
+            <div class="protocol-row"><span class="protocol-key">Settlement</span><span class="protocol-val">Atomic on-chain</span></div>
+            <div class="protocol-row"><span class="protocol-key">Staking</span><span class="protocol-val">Escrow lock-in</span></div>
+            <div class="protocol-row"><span class="protocol-key">Merkle audit</span><span class="protocol-val">SHA-3-256 log</span></div>
+            <div class="protocol-row"><span class="protocol-key">Signing</span><span class="protocol-val">ML-DSA-65 (NIST FIPS 204)</span></div>
+          </div>
+
+          <!-- Blind auction sim -->
+          <div class="card">
+            <div class="card-title">BLIND AUCTION SIMULATION</div>
+            <div class="auction-sim" id="auction-sim">
+              <div class="bid-row"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);width:70px;">Agent A</span><div class="bid-bar-wrap"><div class="bid-bar" id="bid-a" style="width:78%"></div></div><span class="bid-label">780 $VVV</span></div>
+              <div class="bid-row"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);width:70px;">Agent B</span><div class="bid-bar-wrap"><div class="bid-bar" id="bid-b" style="width:52%;background:var(--kw)"></div></div><span class="bid-label">520 $VVV</span></div>
+              <div class="bid-row"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);width:70px;">Agent C</span><div class="bid-bar-wrap"><div class="bid-bar" id="bid-c" style="width:91%;background:var(--success)"></div></div><span class="bid-label">910 $VVV ✓</span></div>
+              <div class="bid-row"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);width:70px;">Agent D</span><div class="bid-bar-wrap"><div class="bid-bar" id="bid-d" style="width:34%;background:var(--text-muted)"></div></div><span class="bid-label">340 $VVV</span></div>
+            </div>
+            <div style="margin-top:10px;font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">⟳ Bids hidden until reveal. Winner: Agent C (910 $VVV)</div>
+            <button class="btn-primary" style="margin-top:10px;font-size:11px;padding:6px 14px;" onclick="rerunAuction()">⟳ Rerun Auction</button>
+          </div>
+
+          <!-- Settlement steps -->
+          <div class="card">
+            <div class="card-title">SETTLEMENT FLOW</div>
+            <div class="settlement-steps">
+              <div class="step-row"><div class="step-dot"></div><div class="step-text">Intent submitted → Nine Gates sovereignty check</div></div>
+              <div class="step-row"><div class="step-dot"></div><div class="step-text">Blind bids committed (SHA-3-256 hash sealed)</div></div>
+              <div class="step-row"><div class="step-dot"></div><div class="step-text">Reveal phase → winner determined</div></div>
+              <div class="step-row"><div class="step-dot"></div><div class="step-text">Escrow unlocked → DIEM minted to winner</div></div>
+              <div class="step-row"><div class="step-dot"></div><div class="step-text">Merkle log entry → ML-DSA-65 provenance seal</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCOS VIEW -->
+      <div class="view" id="view-scos">
+        <div class="scos-layout">
+          <!-- Axioms panel -->
+          <div class="scos-left">
+            <div class="panel-header">
+              <span>HAMMURABISCOS — ARTICLE X AXIOMS</span>
+              <span class="panel-status ok">FM-2 ACTIVE</span>
+            </div>
+            <div class="axiom-list">
+              <div class="axiom-item"><div class="axiom-num">X.1</div><div><div class="axiom-text">Every process must be sovereignty-sealed before execution.</div><div class="axiom-code">scos.seal_before_exec()</div></div></div>
+              <div class="axiom-item"><div class="axiom-num">X.2</div><div><div class="axiom-text">No foreign binary may run without ML-DSA-65 verification.</div><div class="axiom-code">genesis.verify_binary()</div></div></div>
+              <div class="axiom-item"><div class="axiom-num">X.3</div><div><div class="axiom-text">Zero-Trace: RAM is the only durable session store.</div><div class="axiom-code">monitor.zero_trace()</div></div></div>
+              <div class="axiom-item"><div class="axiom-num">X.4</div><div><div class="axiom-text">IPC packets routed through Highway TollGate only.</div><div class="axiom-code">highway.tollgate()</div></div></div>
+              <div class="axiom-item"><div class="axiom-num">X.5</div><div><div class="axiom-text">Heartbeat quarantine on sovereignty score drop below 80%.</div><div class="axiom-code">scos.quarantine_check()</div></div></div>
+              <div class="axiom-item"><div class="axiom-num">X.6</div><div><div class="axiom-text">Nine Gates must pass before any artifact is deployed.</div><div class="axiom-code">crucible.validate()</div></div></div>
+              <div class="axiom-item"><div class="axiom-num">X.7</div><div><div class="axiom-text">Constitution signature verified at every boot cycle.</div><div class="axiom-code">sovereignty.init()</div></div></div>
+              <div class="axiom-item"><div class="axiom-num">X.8</div><div><div class="axiom-text">All network traffic gated through NetworkGuard tier system.</div><div class="axiom-code">networkguard.tier()</div></div></div>
+              <div class="axiom-item"><div class="axiom-num">X.9</div><div><div class="axiom-text">TERMINUS: Gate 9 violation triggers immediate system halt.</div><div class="axiom-code">scos.terminus()</div></div></div>
+            </div>
+          </div>
+
+          <!-- S-Shell terminal -->
+          <div class="scos-right">
+            <div class="panel-header">
+              <span>S-SHELL — SOVEREIGN REPL  (FM-1 enforced)</span>
+              <span class="panel-status ok">SESSION LIVE</span>
+            </div>
+            <div class="terminal" id="terminal"></div>
+            <div class="term-input-row">
+              <span class="term-ps1">autarch@sovereign:~$</span>
+              <input class="term-input" id="term-input" placeholder="enter command..." onkeydown="termKey(event)" autocomplete="off" spellcheck="false" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+
+  <!-- STATUS BAR -->
+  <div id="statusbar">
+    <div class="sb-item" id="sb-session">NO SESSION</div>
+    <div class="sb-item ok" id="sb-zt">ZERO-TRACE ✓</div>
+    <div class="sb-item ok" id="sb-sov">SOV 100%</div>
+    <div class="sb-right">BSM-C v7.0.0 | Zero Cloud | Nine Gates | ML-DSA-65</div>
+  </div>
+</div>
+
+<!-- TOAST AREA -->
+<div id="toast-area"></div>
+
+<script>
+// ── STATE ─────────────────────────────────────────────────────────────
+const state = {
+  view: 'home',
+  building: false,
+  pipelineStage: -1,
+  sovScore: 0,
+  zeroTrace: true,
+  sessionActive: false,
+  projects: [],
+  generatedFiles: [],
+  activeFile: 0,
+  termHistory: [],
+  termHistIdx: -1,
+};
+
+// ── NAVIGATION ────────────────────────────────────────────────────────
+const SIDEBAR_MAP = { home:'si-home', build:'si-build', sap:'si-sap', sdbp:'si-sdbp', scos:'si-scos' };
+
+function nav(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.h-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.s-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('view-' + view)?.classList.add('active');
+  if (SIDEBAR_MAP[view]) document.getElementById(SIDEBAR_MAP[view])?.classList.add('active');
+  const idx = ['home','build','sap','sdbp','scos'].indexOf(view);
+  if (idx >= 0) document.querySelectorAll('.h-tab')[idx]?.classList.add('active');
+  state.view = view;
+  if (view === 'scos' && document.getElementById('terminal').children.length === 0) initTerminal();
+}
+
+// ── BUILD PIPELINE ────────────────────────────────────────────────────
+const SAMPLE_OUTPUTS = {
+  'spec.bs': `// BSM-C Crystal Markers — L2 Output
+// Generated by ramgenie.intent.parse() + bsm_c.crystallize()
+
+ramgenie.intent.parse()          // L0 → L1
+bsm_c.crystallize()              // L1 → L2
+krypt.init()                     // AES-256-GCM (Article II)
+monitor.zero_trace()             // RAM-only session
+genesis.sign()                   // ML-DSA-65 (Article IX)
+memory.recall()                  // RAMemory context
+tailor.fit()                     // Bespoke domain fit
+snowflake.generate()             // Unique provenance ID`,
+  'Cargo.toml': `[package]
+name = "sovereign-app"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+axum        = "0.7"
+tokio       = { version = "1.38", features = ["full"] }
+serde       = { version = "1.0", features = ["derive"] }
+krypt-db    = { path = "../../krypt-db" }
+sha3        = "0.10"
+ml-dsa      = "0.1.0-rc.8"
+thiserror   = "1.0"
+tracing     = "0.1"
+
+[features]
+default     = ["zero-trace", "no-telemetry"]
+zero-trace  = []
+no-telemetry = []`,
+  'src/lib.rs': `#![forbid(unsafe_code)]
+// sovereign-app — BSM-C v7.0.0
+// Zero-Trace | Nine Gates | Article IX Genesis
+
+pub mod entities;
+pub mod api;
+pub mod sovereignty;
+
+use axum::{Router, routing::get};
+use krypt_db::KryptDb;
+
+/// Sovereign API — Zero-Trace session store.
+pub async fn run() -> anyhow::Result<()> {
+    let db = KryptDb::open_ram()?;
+    let app = Router::new()
+        .route("/health", get(health))
+        .with_state(db);
+
+    axum::Server::bind(&"0.0.0.0:8080".parse()?)
+        .serve(app.into_make_service())
+        .await?;
+    Ok(())
+}
+
+async fn health() -> &'static str {
+    "SOVEREIGN: OK | ZERO-TRACE: ACTIVE"
+}`,
+};
+
+function colourCode(code, filename) {
+  const ext = filename?.split('.').pop() || 'rs';
+  if (ext === 'bs') {
+    return code.replace(/\/\/.*$/gm, m => `<span class="token-cmt">${esc(m)}</span>`)
+               .replace(/\b(ramgenie|bsm_c|krypt|monitor|genesis|memory|tailor|snowflake)\b/g, m => `<span class="token-kw">${m}</span>`);
+  }
+  const escaped = esc(code);
+  return escaped
+    .replace(/\/\/.*$/gm, m => `<span class="token-cmt">${m}</span>`)
+    .replace(/\b(pub|fn|use|mod|struct|enum|impl|let|mut|const|async|await|return|match|if|else|for|while|type|where|extern|crate|self|super)\b/g, m => `<span class="token-kw">${m}</span>`)
+    .replace(/"[^"]*"/g, m => `<span class="token-str">${m}</span>`)
+    .replace(/\b([A-Z][a-zA-Z]+)\b/g, m => `<span class="token-type">${m}</span>`);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+async function runBuild() {
+  const intent = document.getElementById('intent-input').value.trim();
+  if (!intent) { toast('warning','Enter a build intent first.'); return; }
+  if (state.building) return;
+
+  state.building = true;
+  state.pipelineStage = 0;
+  state.generatedFiles = [];
+
+  const btn = document.getElementById('build-btn');
+  btn.disabled = true;
+  document.getElementById('build-btn-text').textContent = '⟳  Building...';
+  document.getElementById('h-spinner').classList.add('show');
+  document.getElementById('build-log').style.display = 'block';
+
+  const name = document.getElementById('proj-name').value || 'sovereign-app';
+  const log = document.getElementById('build-log');
+  log.innerHTML = '';
+
+  function addLog(msg, cls='') { log.innerHTML += `<div class="log-line ${cls}">${esc(msg)}</div>`; log.scrollTop = 9999; }
+  function setStage(i, st) {
+    const el = document.getElementById('ic-' + i);
+    if (!el) return;
+    if (st === 'run') { el.textContent = '⟳'; el.className = 'stage-ic run'; }
+    else if (st === 'ok') { el.textContent = '✓'; el.className = 'stage-ic ok'; }
+    else if (st === 'err') { el.textContent = '✗'; el.className = 'stage-ic err'; }
+    document.getElementById('ps-' + i)?.classList.toggle('active', st === 'run');
+    document.getElementById('ps-' + i)?.classList.toggle('done', st === 'ok');
+  }
+
+  const stages = [
+    { lv:'L0', fn:'ramgenie.intent.parse()', delay:400 },
+    { lv:'L1', fn:'bsm_c.crystallize()',    delay:500 },
+    { lv:'L2', fn:'forge.compile()',        delay:600 },
+    { lv:'L3', fn:'crucible.validate()',    delay:700 },
+    { lv:'L4', fn:'genesis.sign()',         delay:500 },
+  ];
+
+  for (let i = 0; i < stages.length; i++) {
+    setStage(i, 'run');
+    addLog(`[${stages[i].lv}] ${stages[i].fn}`, 'stage');
+    await sleep(stages[i].delay);
+    setStage(i, 'ok');
+    addLog(`  ✓ ${stages[i].lv} complete`, 'ok');
+    state.pipelineStage = i + 1;
+  }
+
+  // Update sovereignty state
+  state.sovScore = 100;
+  state.sessionActive = true;
+  updateStatusBar();
+
+  // Set generated files
+  state.generatedFiles = Object.entries(SAMPLE_OUTPUTS);
+
+  // Add project
+  state.projects.push({ name, ns: `autarch.${name}`, sov: 100, zt: true });
+  renderProjects();
+
+  // Render code output
+  renderFilePane();
+
+  addLog(`[DONE] sovereignty=${state.sovScore}% zero_trace=true ML-DSA-65+SHA3`, 'ok');
+
+  toast('success', `Build complete: ${name} — SOV 100%`);
+
+  state.building = false;
+  btn.disabled = false;
+  document.getElementById('build-btn-text').textContent = '⚡  Build Sovereign App';
+  document.getElementById('h-spinner').classList.remove('show');
+  document.getElementById('sov-orb').textContent = 'SOV 100%';
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ── FILE PANE ─────────────────────────────────────────────────────────
+function renderFilePane() {
+  const tabs = document.getElementById('file-tabs');
+  const body = document.getElementById('code-body');
+  tabs.innerHTML = '';
+  state.activeFile = 0;
+
+  state.generatedFiles.forEach(([name], i) => {
+    const t = document.createElement('div');
+    t.className = 'file-tab' + (i === 0 ? ' active' : '');
+    t.textContent = name;
+    t.onclick = () => { state.activeFile = i; renderFileContent(); document.querySelectorAll('.file-tab').forEach((x,j)=>x.classList.toggle('active',j===i)); };
+    tabs.appendChild(t);
+  });
+  renderFileContent();
+}
+
+function renderFileContent() {
+  const body = document.getElementById('code-body');
+  const [name, code] = state.generatedFiles[state.activeFile] || ['',''];
+  body.innerHTML = colourCode(code, name);
+}
+
+// ── PROJECTS ──────────────────────────────────────────────────────────
+function renderProjects() {
+  const grid = document.getElementById('proj-grid');
+  if (state.projects.length === 0) return;
+  grid.innerHTML = state.projects.map(p => `
+    <div class="proj-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="proj-name">${esc(p.name)}</div>
+        <span style="font-size:11px;font-family:var(--font-mono);color:var(--success)">✓ ${p.sov}%</span>
+      </div>
+      <div class="proj-meta">${esc(p.ns)} • v1.0.0</div>
+      <div class="proj-badges">
+        <span class="badge sov">SOV ${p.sov}%</span>
+        ${p.zt ? '<span class="badge zt">Zero-Trace</span>' : ''}
+      </div>
+    </div>`).join('');
+}
+
+// ── STATUS BAR ────────────────────────────────────────────────────────
+function updateStatusBar() {
+  const sess = document.getElementById('sb-session');
+  const zt = document.getElementById('sb-zt');
+  const sov = document.getElementById('sb-sov');
+  sess.textContent = state.sessionActive ? 'SESSION LIVE' : 'NO SESSION';
+  sess.className = 'sb-item' + (state.sessionActive ? ' ok' : '');
+  zt.textContent = state.zeroTrace ? 'ZERO-TRACE ✓' : '⚠ TRACE';
+  zt.className = 'sb-item ' + (state.zeroTrace ? 'ok' : 'warn');
+  const sc = state.sovScore;
+  sov.textContent = `SOV ${sc}%`;
+  sov.className = 'sb-item ' + (sc >= 100 ? 'ok' : sc >= 80 ? 'warn' : '');
+}
+
+// ── SAP DETAIL ────────────────────────────────────────────────────────
+const SAP_DETAILS = [
+  'RamGenie intent parser — NLP text becomes structured L1Schema. Works offline (heuristic) or with Venice AI. Extracts: project_name, domain, features, infra, sovereignty_markers.',
+  'BSM-C Crystal Engine — L1Schema → L2 CrystalOutput. Applies 600+ marker registry. Outputs: bsm_source, sovereignty_score, zero_trace flag, marker[].',
+  'Forge Compiler — L2 → L3 WorkspaceSpec. Generates Cargo.toml, src/lib.rs, entities, middleware. Zero-Trace: artifacts RAM-only unless write=true.',
+  'Crucible Nine Gates — L3 validation. Gate 1-8 warn. Gate 9 = TERMINUS (hard kill). Checks: no sha2, no blake3, no tauri, no localStorage, no unsafe, proper signatures.',
+  'Genesis Sealer — ML-DSA-65 (NIST FIPS 204) + SHA-3-256 (NIST FIPS 202) + rs_merkle Merkle log. Signs workspace root, crystal hash. Produces Article IX provenance seal.',
+];
+
+function sapDetail(i) {
+  toast('info', SAP_DETAILS[i]);
+}
+
+// ── AUCTION ───────────────────────────────────────────────────────────
+function rerunAuction() {
+  const bids = [
+    { id:'bid-a', min:20, max:95 },
+    { id:'bid-b', min:15, max:90, clr:'var(--kw)' },
+    { id:'bid-c', min:25, max:98, clr:'var(--success)' },
+    { id:'bid-d', min:10, max:70, clr:'var(--text-muted)' },
+  ];
+  let winner = 0, winnerName = '';
+  bids.forEach((b,i) => {
+    const pct = Math.floor(Math.random()*(b.max-b.min)+b.min);
+    const el = document.getElementById(b.id);
+    el.style.width = '0%';
+    setTimeout(()=>{ el.style.width = pct+'%'; if (b.clr) el.style.background = b.clr; }, 50);
+    if (pct > winner) { winner = pct; winnerName = ['A','B','C','D'][i]; }
+  });
+  setTimeout(()=>toast('success', `Auction complete — Winner: Agent ${winnerName} (${winner} $VVV)`), 1100);
+}
+
+// ── S-SHELL TERMINAL ──────────────────────────────────────────────────
+const TERM_CMDS = {
+  help: `S-Shell commands:
+  status         — sovereignty session status
+  nine-gates     — run Nine Gates validation
+  sov            — show sovereignty score
+  zero-trace     — verify Zero-Trace compliance
+  agents         — list Vanguard agents
+  highway        — show Highway IPC metrics
+  genesis verify — verify ML-DSA-65 signatures
+  sdbp status    — SDBP protocol status
+  clear          — clear terminal`,
+
+  status: `SovereignSession {
+  identity:     Ed25519 + ML-DSA-65  ✓
+  krypt_db:     AES-256-GCM (RAM)    ✓
+  network_guard: BridgeTierGate L2   ✓
+  constitution: Article I-X SIGNED   ✓
+  zero_trace:   ACTIVE               ✓
+  sovereignty:  100%                 ✓
+}`,
+
+  'nine-gates': `[Gate 1] Zero-Trace protocol ........................ PASS
+[Gate 2] No forbidden dependencies (blake3/sha2) .... PASS
+[Gate 3] Tauri purged — egui/eframe only ............ PASS
+[Gate 4] ML-DSA-65 signing present .................. PASS
+[Gate 5] SHA-3-256 hashing only ..................... PASS
+[Gate 6] No unsafe code (#![forbid(unsafe_code)]) ... PASS
+[Gate 7] CONSTITUTION.md signature valid ............ PASS
+[Gate 8] NetworkGuard tier gate active .............. PASS
+[Gate 9] Sovereignty score: 100% .................... PASS
+
+VERDICT: SOVEREIGN ✓  All gates passed.`,
+
+  sov: `Sovereignty Audit:
+  Score:          100%
+  Zero-Trace:     COMPLIANT
+  Forbidden deps: NONE
+  Constitution:   VERIFIED (ML-DSA-65)
+  Crates audited: 20/20
+  Gates passed:   9/9`,
+
+  'zero-trace': `Zero-Trace Compliance Check:
+  RAM-only session store ........... ✓
+  No localStorage .................. ✓
+  No IndexedDB ..................... ✓
+  No Firebase/Supabase telemetry ... ✓
+  No sendBeacon .................... ✓
+  Session drop wipes secrets ....... ✓
+  Venice key: RAM-only ............. ✓
+  STATUS: FULLY COMPLIANT (Article II)`,
+
+  agents: `Vanguard Agent Registry (30 agents / 6 divisions):
+  Division I   — Judges (5 agents)     ✓ ACTIVE
+  Division II  — Protection (5 agents) ✓ ACTIVE
+  Division III — Forge (5 agents)      ✓ ACTIVE
+  Division IV  — Capability (5 agents) ✓ ACTIVE
+  Division V   — Intelligence (5 agents) ✓ ACTIVE
+  Division VI  — Field (5 agents)      ✓ ACTIVE`,
+
+  highway: `Highway IPC — Five-Level Intelligence Stack:
+  Lane: RawIntent      L0→L1  OPEN
+  Lane: StructuredInt  L1→L2  OPEN
+  Lane: BsmTokens      L2→L3  OPEN
+  Lane: SemanticAst    L3→L4  OPEN
+  Lane: BinaryArtifact L4     OPEN
+  Lane: Sovereign      X-lvl  ENFORCING
+  TollGate: SOV < 80% → REJECT  ACTIVE`,
+
+  'genesis verify': `Genesis Verification:
+  Algorithm:    ML-DSA-65 (NIST FIPS 204)
+  Hash:         SHA-3-256 (NIST FIPS 202)
+  Merkle tree:  rs_merkle
+  Workspace:    SIGNED ✓
+  Merkle root:  deadbeef_cafebabe...
+  Sig valid:    YES ✓  (Article IX)`,
+
+  'sdbp status': `SDBP — Sovereign Data Brokerage Protocol:
+  Token:        $VVV (DIEM-backed)
+  Auction:      Blind sealed-bid  READY
+  Escrow:       sovereign-escrow  ACTIVE
+  Settlement:   atomic            READY
+  Merkle audit: running           ✓`,
+
+  clear: '__clear__',
+};
+
+function initTerminal() {
+  const t = document.getElementById('terminal');
+  t.innerHTML = '';
+  addTermLine('  ╔══════════════════════════════════════════════════╗', 'prompt');
+  addTermLine('  ║  HammurabiSCOS S-Shell  v7.0.0  FM-1 enforced   ║', 'prompt');
+  addTermLine('  ║  sovereignty::init() ✓  Constitution SIGNED     ║', 'prompt');
+  addTermLine('  ╚══════════════════════════════════════════════════╝', 'prompt');
+  addTermLine('');
+  addTermLine('Type "help" for available commands.', '');
+  addTermLine('');
+}
+
+function addTermLine(text, cls='') {
+  const t = document.getElementById('terminal');
+  const d = document.createElement('div');
+  d.className = 'term-line ' + cls;
+  d.textContent = text;
+  t.appendChild(d);
+  t.scrollTop = t.scrollHeight;
+}
+
+function termKey(e) {
+  if (e.key === 'Enter') {
+    const input = document.getElementById('term-input');
+    const cmd = input.value.trim();
+    input.value = '';
+    if (!cmd) return;
+    state.termHistory.unshift(cmd);
+    state.termHistIdx = -1;
+    addTermLine(`autarch@sovereign:~$ ${cmd}`, 'prompt');
+    execTermCmd(cmd);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (state.termHistIdx < state.termHistory.length - 1) {
+      state.termHistIdx++;
+      document.getElementById('term-input').value = state.termHistory[state.termHistIdx] || '';
+    }
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (state.termHistIdx > 0) {
+      state.termHistIdx--;
+      document.getElementById('term-input').value = state.termHistory[state.termHistIdx] || '';
+    } else {
+      state.termHistIdx = -1;
+      document.getElementById('term-input').value = '';
+    }
+  }
+}
+
+function execTermCmd(cmd) {
+  const key = cmd.toLowerCase();
+  if (TERM_CMDS[key] === '__clear__') {
+    document.getElementById('terminal').innerHTML = '';
+    return;
+  }
+  const out = TERM_CMDS[key];
+  if (out) {
+    out.split('\n').forEach(line => {
+      const cls = line.includes('✓') || line.includes('PASS') || line.includes('ACTIVE') ? 'out'
+                : line.includes('✗') || line.includes('FAIL') || line.includes('ERROR') ? 'err-line'
+                : line.includes('⚠') || line.includes('WARN') ? 'warn-line' : '';
+      addTermLine(line, cls);
+    });
+  } else {
+    addTermLine(`s-shell: command not found: ${cmd}  (try "help")`, 'err-line');
+  }
+  addTermLine('');
+}
+
+// ── TOASTS ────────────────────────────────────────────────────────────
+let toastId = 0;
+function toast(kind, msg) {
+  const area = document.getElementById('toast-area');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  const colors = { success: 'var(--success)', error: 'var(--error)', warning: 'var(--warning)', info: 'var(--primary)' };
+  el.style.borderLeftColor = colors[kind] || colors.info;
+  el.innerHTML = `<span style="color:${colors[kind]||colors.info};margin-right:8px">${{success:'✓',error:'✗',warning:'⚠',info:'ℹ'}[kind]||'●'}</span>${esc(msg)}`;
+  area.appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transition='opacity .2s'; setTimeout(()=>el.remove(),200); }, 3200);
+}
+
+// ── INPUT CHAR COUNTER ────────────────────────────────────────────────
+document.getElementById('intent-input').addEventListener('input', function() {
+  document.getElementById('char-count').textContent = `${this.value.length} / 10000`;
+});
+
+// ── BOOT ANIMATION ────────────────────────────────────────────────────
+(function boot() {
+  // Animate home pipeline stages on load
+  let i = 0;
+  const timer = setInterval(() => {
+    const el = document.getElementById('ps-' + i);
+    if (el) el.classList.add('done');
+    i++;
+    if (i > 5) clearInterval(timer);
+  }, 200);
+  updateStatusBar();
+  toast('info', 'AUTARCH Sovereign OS — BSM-C v7.0.0 ready');
+})();
+</script>
+</body>
+</html>

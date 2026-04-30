@@ -1,0 +1,17 @@
+# hammurabi-boot — custom linker configuration
+# Bypasses the CRT startup stub; the PE subsystem is WINDOWS (no console window).
+# Only kernel32.dll is in the static import table; user32/dxgi are loaded at runtime
+# via LoadLibraryW (see src/ffi.rs).
+
+[target.x86_64-pc-windows-msvc]
+rustflags = [
+    # Override the default entry point (mainCRTStartup) with our sovereign boot fn.
+    "-C", "link-arg=/ENTRY:hammurabi_boot_start",
+    # GUI subsystem: no console window; Windows won't flash a terminal.
+    "-C", "link-arg=/SUBSYSTEM:WINDOWS",
+    # Merge .rdata into .text to reduce section count in the PE header.
+    "-C", "link-arg=/MERGE:.rdata=.text",
+    # Abort on panic — no unwinding stack in a no_std binary.
+    # (Workspace profile settings are ignored for non-root crates; use rustflags instead.)
+    "-C", "panic=abort",
+]

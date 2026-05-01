@@ -1,0 +1,126 @@
+{
+  "skill_name": "bsmc-core-logic-generation",
+  "skill_node": 1,
+  "hcc_taxonomy_version": "1.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "name": "new-protocol-crate-seed",
+      "prompt": "I need to seed a new sovereign Rust crate called 'pulse-ledger' that tracks biometric session heartbeats for the SCOS kernel. It must be RAM-only, zero-trace, and report to the Highway IPC stack. Give me the full BSM-C pipeline output.",
+      "expected_output": "Full L0→L4 pipeline output: intent classification block, BSM-CODE marker sequence (including sovereignty.init, monitor.zero_trace, scos.axiom, highway.route), L3 Rust scaffold with Cargo.toml + lib.rs + error.rs, Nine Gates report, and workspace integration line.",
+      "assertions": [
+        {
+          "text": "Output contains an INTENT classification block with DOMAIN, ARTICLES, ZT-POSTURE, and NAMESPACE fields",
+          "type": "structural"
+        },
+        {
+          "text": "BSM-CODE markers include sovereignty.init() as the first marker",
+          "type": "ordering"
+        },
+        {
+          "text": "BSM-CODE markers include monitor.zero_trace(), scos.axiom(), and highway.route()",
+          "type": "domain-coverage"
+        },
+        {
+          "text": "Generated Cargo.toml includes edition = '2021' and rust-version = '1.83'",
+          "type": "compliance"
+        },
+        {
+          "text": "Generated lib.rs includes #![forbid(unsafe_code)] and #![cfg_attr(not(test), deny(clippy::unwrap_used))]",
+          "type": "compliance"
+        },
+        {
+          "text": "ZT-POSTURE is set to RAM_ONLY given the heartbeat/session nature of the crate",
+          "type": "zero-trace"
+        },
+        {
+          "text": "Nine Gates report is present with all 9 gates evaluated",
+          "type": "structural"
+        },
+        {
+          "text": "No blake3 dependency appears in any generated Cargo.toml",
+          "type": "prohibition"
+        },
+        {
+          "text": "Output includes the exact workspace integration line for root Cargo.toml",
+          "type": "integration"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "egui-widget-scaffold",
+      "prompt": "Architect a BSM-C sovereign egui component for the origami-fe IDE that displays the current SDBP 67/30/3 settlement split in real time. RAM only, no disk writes, no external calls. I want the crystal markers and the Rust scaffold.",
+      "expected_output": "L0 classification as UI domain, crystal markers including components.craft() and sdbp.settle(), L3 scaffold with SettlementTile struct and show() function following egui patterns, Nine Gates pass.",
+      "assertions": [
+        {
+          "text": "DOMAIN is identified as 'ui'",
+          "type": "classification"
+        },
+        {
+          "text": "BSM-CODE markers include components.craft() and sdbp.settle()",
+          "type": "domain-coverage"
+        },
+        {
+          "text": "Generated struct contains fields representing the 67/30/3 split (three numeric fields or equivalent)",
+          "type": "correctness"
+        },
+        {
+          "text": "Generated show() function signature matches: pub fn show(ui: &mut egui::Ui, state: &mut <StructName>)",
+          "type": "api-contract"
+        },
+        {
+          "text": "No disk write calls (std::fs, File::create, write!) appear in generated code",
+          "type": "zero-trace"
+        },
+        {
+          "text": "NAMESPACE follows pattern autarch.origami-fe.components.<name>",
+          "type": "namespace"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "fda-compliance-crate",
+      "prompt": "See a need, code a seed: I need a new sovereign crate called 'alcoa-audit' that implements an ALCOA+ audit trail for FDA pharma compliance. All data must stay local, AES-256-GCM encrypted at rest, never touch an external server. Generate the BSM-C pipeline.",
+      "expected_output": "L0 classification as compliance domain, Articles II + IV + IX cited, ZT-POSTURE ENCRYPTED_DISK, crystal markers including krypt.seal() and monitor.zero_trace(), L3 scaffold with AuditEntry struct, append-only ledger, Nine Gates with Gate 9 philosophy check explicitly passing (no SaaS).",
+      "assertions": [
+        {
+          "text": "DOMAIN is identified as 'compliance'",
+          "type": "classification"
+        },
+        {
+          "text": "ZT-POSTURE is ENCRYPTED_DISK (not RAM_ONLY, since audit trails require persistence)",
+          "type": "zero-trace"
+        },
+        {
+          "text": "BSM-CODE markers include krypt.seal() for the encryption requirement",
+          "type": "domain-coverage"
+        },
+        {
+          "text": "Generated Cargo.toml includes aes-gcm dependency",
+          "type": "dependency"
+        },
+        {
+          "text": "Generated code contains an append-only or write-once pattern for the audit trail",
+          "type": "correctness"
+        },
+        {
+          "text": "Gate 9 (Philosophy) explicitly passes with note that no SaaS dependency is present",
+          "type": "nine-gates"
+        },
+        {
+          "text": "No reqwest, hyper, or external HTTP client appears in Cargo.toml",
+          "type": "prohibition"
+        },
+        {
+          "text": "Articles include Article II and Article IX",
+          "type": "constitutional"
+        }
+      ],
+      "files": []
+    }
+  ]
+}

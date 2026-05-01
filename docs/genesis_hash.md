@@ -1,6 +1,7 @@
 # 🛡️ AUTARCH SOVEREIGN — GENESIS HASH v1.4
 **Subject:** Cryptographic Proof of Test Suite Integrity  
-**Date:** 2026-04-08  
+**Seal Date:** 2026-04-08  
+**Re-anchored:** 2026-04-30  
 **Build:** Workspace Full-Stack Regression — ARBITER (#1) + CIPHER (#18) + KILN (#11) Wired  
 **Architect:** R.K. Girdhari | Hammurabi Coding Company  
 

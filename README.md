@@ -124,6 +124,7 @@ These are tracked openly rather than buried in a roadmap.
 | --- | --- |
 | [`docs/venice/`](docs/venice/) | Trust and assurance packet — first-read overview |
 | [`docs/marketing_launch.md`](docs/marketing_launch.md) | Public sites and domain content map |
+| [`docs/validation_templates.md`](docs/validation_templates.md) | Reusable evidence, audit, legal, and project templates |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Current state, phases, and carry-forward debt |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | System architecture overview |
 | [`docs/deployment_config.md`](docs/deployment_config.md) | Build, deployment, and verification instructions |

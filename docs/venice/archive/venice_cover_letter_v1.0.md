@@ -74,6 +74,6 @@ hcc@hammurabicodingcompany.com
 ---
 
 *Attachments:*
-- *`docs/venice_application_v1.0.md` — Full Token16 Application & Technical Dossier*
+- *[`venice_application_v1.0.md`](venice_application_v1.0.md) — Full Token16 Application & Technical Dossier*
 - *`docs/genesis_hash.md` — Cryptographic Proof Table*
 - *`docs/test-run-v1.2.log` — 504-test regression evidence (reproducible)*

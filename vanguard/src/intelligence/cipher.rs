@@ -377,6 +377,20 @@ fn base64_decode(s: &str) -> Result<Vec<u8>, String> {
 mod tests {
     use super::*;
 
+    fn run_with_large_stack<T, F>(f: F) -> T
+    where
+        T: Send + 'static,
+        F: FnOnce() -> T + Send + 'static,
+    {
+        std::thread::Builder::new()
+            .name("vanguard-cipher-test".into())
+            .stack_size(64 * 1024 * 1024)
+            .spawn(f)
+            .expect("failed to spawn vanguard cipher test thread")
+            .join()
+            .expect("vanguard cipher test thread panicked")
+    }
+
     // CI-1: encrypt/decrypt roundtrip
     #[test]
     fn encrypt_decrypt_roundtrip() {
@@ -406,62 +420,72 @@ mod tests {
     // CI-4: key ceremony produces unique ceremony_hash and real ML-DSA-65 public keys per participant
     #[test]
     fn key_ceremony_produces_unique_hashes() {
-        let cipher = Cipher::new();
-        let (c1, _id1) = cipher.generate_key_ceremony("ci-p-001").unwrap();
-        let (c2, _id2) = cipher.generate_key_ceremony("ci-p-002").unwrap();
-        assert_ne!(c1.ceremony_hash, c2.ceremony_hash);
-        // Real ML-DSA-65 pubkeys are distinct (random keypairs)
-        assert_ne!(c1.public_key_hex, c2.public_key_hex);
-        // ML-DSA-65 verifying key is 1952 bytes → 3904 hex chars (NIST FIPS 204 ML-DSA-65)
-        assert_eq!(c1.public_key_hex.len(), 3904, "public_key_hex must be real ML-DSA-65 key");
-        assert_eq!(c1.state, SovereignKeyState::Issued);
+        run_with_large_stack(|| {
+            let cipher = Cipher::new();
+            let (c1, _id1) = cipher.generate_key_ceremony("ci-p-001").unwrap();
+            let (c2, _id2) = cipher.generate_key_ceremony("ci-p-002").unwrap();
+            assert_ne!(c1.ceremony_hash, c2.ceremony_hash);
+            // Real ML-DSA-65 pubkeys are distinct (random keypairs)
+            assert_ne!(c1.public_key_hex, c2.public_key_hex);
+            // ML-DSA-65 verifying key is 1952 bytes → 3904 hex chars (NIST FIPS 204 ML-DSA-65)
+            assert_eq!(c1.public_key_hex.len(), 3904, "public_key_hex must be real ML-DSA-65 key");
+            assert_eq!(c1.state, SovereignKeyState::Issued);
+        });
     }
 
     // CI-5: activate → seal_bytes → verify roundtrip
     #[test]
     fn key_ceremony_seal_and_verify() {
-        let cipher = Cipher::new();
-        let (mut ceremony, _identity) = cipher.generate_key_ceremony("ci-p-003").unwrap();
-        ceremony.activate().unwrap();
-        assert!(ceremony.is_active());
+        run_with_large_stack(|| {
+            let cipher = Cipher::new();
+            let (mut ceremony, _identity) = cipher.generate_key_ceremony("ci-p-003").unwrap();
+            ceremony.activate().unwrap();
+            assert!(ceremony.is_active());
 
-        let payload = b"license:autarch-sovereign:$3000:perpetual";
-        let seal = cipher.seal_bytes(payload, &ceremony).unwrap();
-        assert_eq!(seal.payload_bytes, payload.len());
-        assert!(seal.bsm_marker.starts_with("BSM-CODE:cipher:seal:"));
-        assert!(cipher.verify_seal(&seal, payload));
+            let payload = b"license:autarch-sovereign:$3000:perpetual";
+            let seal = cipher.seal_bytes(payload, &ceremony).unwrap();
+            assert_eq!(seal.payload_bytes, payload.len());
+            assert!(seal.bsm_marker.starts_with("BSM-CODE:cipher:seal:"));
+            assert!(cipher.verify_seal(&seal, payload));
+        });
     }
 
     // CI-6: sealing with non-Active ceremony fails
     #[test]
     fn seal_requires_active_ceremony() {
-        let cipher = Cipher::new();
-        let (ceremony, _identity) = cipher.generate_key_ceremony("ci-p-004").unwrap(); // Issued, not Active
-        let result = cipher.seal_bytes(b"data", &ceremony);
-        assert!(result.is_err());
+        run_with_large_stack(|| {
+            let cipher = Cipher::new();
+            let (ceremony, _identity) = cipher.generate_key_ceremony("ci-p-004").unwrap(); // Issued, not Active
+            let result = cipher.seal_bytes(b"data", &ceremony);
+            assert!(result.is_err());
+        });
     }
 
     // CI-7: revocation is irreversible
     #[test]
     fn revocation_is_irreversible() {
-        let cipher = Cipher::new();
-        let (mut ceremony, _identity) = cipher.generate_key_ceremony("ci-p-005").unwrap();
-        ceremony.activate().unwrap();
-        ceremony.revoke("test revocation").unwrap();
-        assert!(!ceremony.is_active());
-        // revoking again fails
-        assert!(ceremony.revoke("again").is_err());
+        run_with_large_stack(|| {
+            let cipher = Cipher::new();
+            let (mut ceremony, _identity) = cipher.generate_key_ceremony("ci-p-005").unwrap();
+            ceremony.activate().unwrap();
+            ceremony.revoke("test revocation").unwrap();
+            assert!(!ceremony.is_active());
+            // revoking again fails
+            assert!(ceremony.revoke("again").is_err());
+        });
     }
 
     // CI-8: tampered seal fails verification
     #[test]
     fn tampered_seal_fails_verification() {
-        let cipher = Cipher::new();
-        let (mut ceremony, _identity) = cipher.generate_key_ceremony("ci-p-006").unwrap();
-        ceremony.activate().unwrap();
-        let payload = b"sovereign data";
-        let mut seal = cipher.seal_bytes(payload, &ceremony).unwrap();
-        seal.payload_hash = "0".repeat(64); // tamper
-        assert!(!cipher.verify_seal(&seal, payload));
+        run_with_large_stack(|| {
+            let cipher = Cipher::new();
+            let (mut ceremony, _identity) = cipher.generate_key_ceremony("ci-p-006").unwrap();
+            ceremony.activate().unwrap();
+            let payload = b"sovereign data";
+            let mut seal = cipher.seal_bytes(payload, &ceremony).unwrap();
+            seal.payload_hash = "0".repeat(64); // tamper
+            assert!(!cipher.verify_seal(&seal, payload));
+        });
     }
 }

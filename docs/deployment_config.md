@@ -340,7 +340,7 @@ docker run --rm -v "${PWD}:/workspace" autarch-linux-build cargo build --all --r
 ### 4.1 What the Genesis Seal Is
 
 The Genesis Seal is a **SHA3-256 hash of the full test-run log** (`docs/test-run-v1.4.log`).
-It cryptographically certifies that 534 tests passed — zero failures — at the time of sealing.
+It cryptographically certifies that 538 tests passed — zero failures — at the time of sealing.
 Any modification to the test log, the test suite, or the workspace invalidates the seal.
 
 **Genesis Seal v1.4:**
@@ -400,16 +400,16 @@ cargo run --bin genesis -- verify target/release/autarch-ide.exe
 
 ### 4.4 Re-running Tests to Re-validate the Seal
 
-Before promoting a patch release, re-run the full suite and regenerate the seal:
+Before promoting a patch release, re-run the full suite and regenerate the seal. Do not overwrite the canonical v1.4 evidence until the candidate run completes successfully.
 
 ```powershell
-# Run all 534 tests and capture output
-cargo test --all 2>&1 | Tee-Object -FilePath "docs/test-run-v1.5.log"
+# Run the full workspace suite and capture output
+cargo test --all 2>&1 | Tee-Object -FilePath "docs/test-run-candidate.log"
 
 # Generate new seal
-cargo run --bin genesis -- seal docs/test-run-v1.5.log
+cargo run --bin genesis -- seal docs/test-run-candidate.log
 
-# Update genesis_hash.md with the new seal value and test count
+# Update genesis_hash.md with the new seal value, version, and test count
 ```
 
 ### 4.5 Prior Seals (Audit Trail)

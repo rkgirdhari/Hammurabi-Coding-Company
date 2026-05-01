@@ -224,7 +224,7 @@ mod tests {
     {
         std::thread::Builder::new()
             .name("s-shell-test".into())
-            .stack_size(32 * 1024 * 1024)
+            .stack_size(64 * 1024 * 1024)
             .spawn(move || {
                 tokio::runtime::Builder::new_current_thread()
                     .enable_all()

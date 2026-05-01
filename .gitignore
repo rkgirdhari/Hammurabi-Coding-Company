@@ -48,3 +48,8 @@ AUDIT_ASSESSMENT_*.md
 
 # AI session memory — not source code
 .claude/
+
+# Runtime test and session logs (generated artifacts)
+test-*.log
+session-*.log
+s-shell/*.log
